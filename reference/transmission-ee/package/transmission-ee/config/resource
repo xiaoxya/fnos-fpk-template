@@ -1,0 +1,12 @@
+{
+  "data-share": {
+    "shares": [
+      {
+        "name": "transmission-ee"
+      },
+      {
+        "name": "transmission-ee/data"
+      }
+    ]
+  }
+}

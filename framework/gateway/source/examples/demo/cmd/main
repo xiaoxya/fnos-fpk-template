@@ -1,0 +1,25 @@
+#!/bin/bash
+
+set -euo pipefail
+umask 077
+
+APP="${TRIM_APPDEST:?}"
+VAR="${TRIM_PKGVAR:?}"
+
+unset LD_LIBRARY_PATH LD_PRELOAD
+
+case "${1:-}" in
+    start|stop|restart|status)
+
+        exec flock \
+            --exclusive \
+            --timeout 120 \
+            --close \
+            "$VAR/demo-lifecycle.lock" \
+            "$APP/bin/gateway-hook" "$1"
+        ;;
+
+    *)
+        exit 2
+        ;;
+esac

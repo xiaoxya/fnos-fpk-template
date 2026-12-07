@@ -1,0 +1,29 @@
+{
+    "schema_version": 1,
+    "application": {
+        "appname": "example-web",
+        "title": "Example Web Application"
+    },
+    "gateway": {
+        "enabled": false,
+        "prefix": "/app/example-web",
+        "socket": "example-web-gateway.sock",
+        "public_origins": [],
+        "allow_http": false
+    },
+    "upstream": {
+        "host": "127.0.0.1",
+        "port": 3000,
+        "entry": "/",
+        "adapter": "generic"
+    },
+    "authentication": {
+        "mode": "none",
+        "session_lifetime_seconds": 28800,
+        "session_idle_seconds": 1800,
+        "max_sessions": 128
+    },
+    "logging": {
+        "debug": false
+    }
+}

@@ -1,0 +1,12 @@
+appname = fnos-gateway-demo
+version = 1.0.0-1
+display_name = fnOS Gateway Demo
+desc = 通用飞牛 Gateway 安全运行示例。
+platform = x86
+source = thirdparty
+maintainer = Miaoist
+distributor = Miaoist
+os_min_version = 1.1.3100
+desktop_uidir = ui
+desktop_applaunchname = fnos-gateway-demo.Application
+ctl_stop = true

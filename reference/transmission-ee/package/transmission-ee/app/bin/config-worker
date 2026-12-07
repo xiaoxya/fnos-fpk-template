@@ -1,0 +1,20 @@
+#!/bin/bash -p
+
+set -euo pipefail
+umask 077
+
+export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+
+unset LD_LIBRARY_PATH LD_PRELOAD
+unset BASH_ENV ENV
+unset PYTHONPATH PYTHONHOME
+
+if [[ "$EUID" -eq 0 ]]; then
+    printf '%s\n' \
+        '{"ok":false,"error":"root_execution_forbidden"}'
+    exit 1
+fi
+
+BIN="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+
+exec /usr/bin/python3 -I "$BIN/config-worker.py"

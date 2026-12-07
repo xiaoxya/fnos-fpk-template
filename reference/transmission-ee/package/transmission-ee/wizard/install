@@ -1,0 +1,235 @@
+[
+    {
+        "stepTitle": "网络配置",
+        "items": [
+            {
+                "type": "text",
+                "field": "wizard_rpc_port",
+                "label": "Web管理端口",
+                "initValue": "9091",
+                "rules": [
+                    {
+                        "required": true,
+                        "message": "请填写Web管理端口"
+                    }
+                ]
+            },
+            {
+                "type": "text",
+                "field": "wizard_peer_port",
+                "label": "BT监听端口",
+                "initValue": "51413",
+                "rules": [
+                    {
+                        "required": true,
+                        "message": "请填写BT监听端口"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "stepTitle": "账户认证",
+        "items": [
+            {
+                "type": "text",
+                "field": "wizard_rpc_username",
+                "label": "登录用户名",
+                "initValue": "admin",
+                "rules": [
+                    {
+                        "required": true,
+                        "message": "请填写登录用户名"
+                    }
+                ]
+            },
+            {
+                "type": "password",
+                "field": "wizard_rpc_password",
+                "label": "登录密码（至少8位）",
+                "initValue": "",
+                "rules": [
+                    {
+                        "required": true,
+                        "message": "请填写登录密码（至少8位）"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "stepTitle": "存储与性能",
+        "items": [
+            {
+                "type": "text",
+                "field": "wizard_download_dir",
+                "label": "下载目录（留空自动分配）",
+                "initValue": ""
+            },
+            {
+                "type": "select",
+                "field": "wizard_incomplete_mode",
+                "label": "临时下载目录模式",
+                "initValue": "auto",
+                "options": [
+                    {
+                        "label": "保持当前设置",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "自动跟随下载目录",
+                        "value": "auto"
+                    },
+                    {
+                        "label": "自定义临时目录",
+                        "value": "custom"
+                    },
+                    {
+                        "label": "禁用临时目录",
+                        "value": "disabled"
+                    }
+                ]
+            },
+            {
+                "type": "text",
+                "field": "wizard_incomplete_dir",
+                "label": "自定义临时下载目录",
+                "initValue": "",
+                "helpText": "仅在自定义模式下生效，请填写绝对路径"
+            },
+            {
+                "type": "select",
+                "field": "wizard_profile",
+                "label": "性能预设",
+                "initValue": "balanced",
+                "options": [
+                    {
+                        "label": "保持当前配置",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "低功耗模式",
+                        "value": "low"
+                    },
+                    {
+                        "label": "均衡模式",
+                        "value": "balanced"
+                    },
+                    {
+                        "label": "高性能模式",
+                        "value": "high"
+                    },
+                    {
+                        "label": "自定义参数",
+                        "value": "custom"
+                    }
+                ]
+            },
+            {
+                "type": "select",
+                "field": "wizard_security",
+                "label": "RPC 防暴力破解",
+                "initValue": "enabled",
+                "options": [
+                    {
+                        "label": "保持当前设置",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "开启",
+                        "value": "enabled"
+                    },
+                    {
+                        "label": "关闭",
+                        "value": "disabled"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "stepTitle": "移动端网关配置",
+        "items": [
+            {
+                "type": "select",
+                "field": "wizard_gateway_mode",
+                "label": "网关配置方式",
+                "initValue": "auto",
+                "options": [
+                    {
+                        "label": "自动检测NAS地址（推荐）",
+                        "value": "auto"
+                    },
+                    {
+                        "label": "手动指定NAS地址",
+                        "value": "manual"
+                    },
+                    {
+                        "label": "暂不配置",
+                        "value": "skip"
+                    }
+                ]
+            },
+            {
+                "type": "text",
+                "field": "wizard_gateway_ip",
+                "label": "NAS IP地址",
+                "initValue": "",
+                "helpText": "自动模式下留空即可；手动填写优先于自动检测"
+            },
+            {
+                "type": "text",
+                "field": "wizard_gateway_https_port",
+                "label": "HTTPS管理端口",
+                "initValue": "5667",
+                "helpText": "填写飞牛系统实际HTTPS访问端口"
+            },
+            {
+                "type": "select",
+                "field": "wizard_gateway_http",
+                "label": "HTTP局域网兼容模式",
+                "initValue": "disabled",
+                "options": [
+                    {
+                        "label": "关闭（推荐）",
+                        "value": "disabled"
+                    },
+                    {
+                        "label": "开启",
+                        "value": "enabled"
+                    }
+                ]
+            },
+            {
+                "type": "text",
+                "field": "wizard_gateway_http_port",
+                "label": "HTTP管理端口",
+                "initValue": "5666",
+                "helpText": "仅在开启HTTP兼容模式时生效"
+            },
+            {
+                "type": "text",
+                "field": "wizard_gateway_origins",
+                "label": "自定义HTTPS访问地址",
+                "initValue": "",
+                "helpText": "选填，多个地址使用英文逗号分隔"
+            },
+            {
+                "type": "select",
+                "field": "wizard_gateway_debug",
+                "label": "Gateway诊断日志",
+                "initValue": "disabled",
+                "options": [
+                    {
+                        "label": "关闭（推荐）",
+                        "value": "disabled"
+                    },
+                    {
+                        "label": "开启",
+                        "value": "enabled"
+                    }
+                ]
+            }
+        ]
+    }
+]

@@ -1,0 +1,125 @@
+{
+    "stepTitle": "移动端网关设置",
+    "items": [
+        {
+            "type": "select",
+            "field": "wizard_gateway_mode",
+            "label": "网关配置方式",
+            "initValue": "keep",
+            "options": [
+                {
+                    "label": "保持现有配置（默认）",
+                    "value": "keep"
+                },
+                {
+                    "label": "重新自动检测NAS地址",
+                    "value": "auto"
+                },
+                {
+                    "label": "手动重新配置",
+                    "value": "manual"
+                },
+                {
+                    "label": "暂停网关代理",
+                    "value": "disable"
+                },
+                {
+                    "label": "恢复已保存的网关配置",
+                    "value": "enable"
+                }
+            ]
+        },
+        {
+            "type": "text",
+            "field": "wizard_gateway_ip",
+            "label": "NAS IP地址",
+            "initValue": "",
+            "helpText": "自动检测模式留空；手动模式必须填写"
+        },
+        {
+            "type": "text",
+            "field": "wizard_gateway_https_port",
+            "label": "HTTPS管理端口",
+            "initValue": "",
+            "helpText": "留空沿用原端口；没有原配置时使用默认建议端口"
+        },
+        {
+            "type": "select",
+            "field": "wizard_gateway_http",
+            "label": "HTTP局域网兼容模式",
+            "initValue": "keep",
+            "options": [
+                {
+                    "label": "保持现有配置",
+                    "value": "keep"
+                },
+                {
+                    "label": "关闭（推荐）",
+                    "value": "disabled"
+                },
+                {
+                    "label": "开启",
+                    "value": "enabled"
+                }
+            ]
+        },
+        {
+            "type": "text",
+            "field": "wizard_gateway_http_port",
+            "label": "HTTP管理端口",
+            "initValue": "",
+            "helpText": "留空沿用原端口；没有原配置时使用默认建议端口"
+        },
+        {
+            "type": "select",
+            "field": "wizard_gateway_domain_mode",
+            "label": "自定义HTTPS地址管理",
+            "initValue": "keep",
+            "options": [
+                {
+                    "label": "保留原有地址",
+                    "value": "keep"
+                },
+                {
+                    "label": "追加新地址",
+                    "value": "append"
+                },
+                {
+                    "label": "替换所有自定义地址",
+                    "value": "replace"
+                },
+                {
+                    "label": "清除自定义地址",
+                    "value": "clear"
+                }
+            ]
+        },
+        {
+            "type": "text",
+            "field": "wizard_gateway_origins",
+            "label": "自定义HTTPS访问地址",
+            "initValue": "",
+            "helpText": "仅追加或替换模式生效，多个地址使用英文逗号分隔"
+        },
+        {
+            "type": "select",
+            "field": "wizard_gateway_debug",
+            "label": "Gateway诊断日志",
+            "initValue": "keep",
+            "options": [
+                {
+                    "label": "保持现有配置",
+                    "value": "keep"
+                },
+                {
+                    "label": "关闭（推荐）",
+                    "value": "disabled"
+                },
+                {
+                    "label": "开启",
+                    "value": "enabled"
+                }
+            ]
+        }
+    ]
+}

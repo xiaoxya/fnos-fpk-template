@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# fnOS executes config_init before injecting wizard input.
+# Verified on MKing with native callback isolation tests.
+#
+# Full configuration validation is performed by
+# config_callback under lifecycle.lock.
+#
+# Do not modify settings or stop services here.
+
+exit 0

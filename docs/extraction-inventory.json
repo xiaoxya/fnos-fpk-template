@@ -1,0 +1,2691 @@
+[
+  {
+    "path": "framework/backup/backup-manager.py",
+    "sha256": "c016e58e07ec13af0a14680d18cb72d0f7c13bd623c079a58a655972251bb15f",
+    "dependencies": {
+      "filesystem": [
+        9
+      ],
+      "permissions": [
+        17
+      ],
+      "relative_dependencies": [
+        53
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/backup/restore-config",
+    "sha256": "b8e27be1bdafe79aebe2905e25615b4424a2ffb43e8f8446a561576e7c28e0ee",
+    "dependencies": {
+      "configuration": [
+        9
+      ],
+      "filesystem": [
+        5,
+        6
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/backup/restore-config-entry.py",
+    "sha256": "2fe95aa5911c7a987c795af60d338b2e4d488bb47001d731e151018956f65826",
+    "dependencies": {
+      "application_identity": [
+        74,
+        87,
+        90
+      ],
+      "configuration": [
+        288
+      ],
+      "filesystem": [
+        74,
+        260,
+        264
+      ],
+      "permissions": [
+        59,
+        65,
+        80,
+        85,
+        95,
+        107,
+        126
+      ],
+      "relative_dependencies": [
+        20,
+        21,
+        24,
+        25,
+        189,
+        319
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/gateway-config.py",
+    "sha256": "9f1c910c8ceece95f4510223794674801b0d274d1950f396798649ab6ac0ac72",
+    "dependencies": {
+      "application_identity": [
+        102,
+        105,
+        259,
+        260,
+        264
+      ],
+      "rpc_protocol": [
+        114,
+        243,
+        272
+      ],
+      "configuration": [
+        291,
+        374,
+        375
+      ],
+      "gateway_adapter": [
+        117,
+        273
+      ],
+      "filesystem": [
+        372
+      ],
+      "relative_dependencies": [
+        229,
+        230
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/gateway-control",
+    "sha256": "cc6cdcf9a24bb3e147101d06c3b23dda35cc67f78f8b6bd5867320fbd943b499",
+    "dependencies": {
+      "application_identity": [
+        47,
+        312
+      ],
+      "rpc_protocol": [
+        278
+      ],
+      "gateway_adapter": [
+        274
+      ],
+      "filesystem": [
+        14,
+        15
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/gateway-diagnostic.py",
+    "sha256": "001bc93c69912327ebd7f1e4fa8e2672df68b35d368ab87efbd9ce2f57912f35",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/account_page.go",
+    "sha256": "7bc49c32425e92ee5188a9b794a5aa164372e0dd74e63f241f538d99a6b1c07e",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/account_page_test.go",
+    "sha256": "dbf24ee090d12674635e7cb0b13baf21c1a9284e6b21e41411e7682f17f65511",
+    "dependencies": {
+      "application_identity": [
+        15,
+        16,
+        28,
+        31,
+        91,
+        92,
+        112,
+        146,
+        147
+      ],
+      "rpc_protocol": [
+        17,
+        31,
+        93,
+        148
+      ],
+      "gateway_adapter": [
+        144
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/adapter.go",
+    "sha256": "a8e8a0088398ce258d4f7db3d6ee2b2f8a5d90c79331608aacbc336569924960",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/adapter_transmission.go",
+    "sha256": "0c370f907a8cf655ac3702c982357b260f00eda08253ea9cc1752a81370a7061",
+    "dependencies": {
+      "rpc_protocol": [
+        26,
+        27,
+        28,
+        35
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/adapter_transmission_test.go",
+    "sha256": "3ab0766f81c22550d1f43bccc4f5ea7460ee1bf0dfa564d6e0f0132091dc6d4f",
+    "dependencies": {
+      "rpc_protocol": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        22,
+        23,
+        24,
+        25,
+        71,
+        74,
+        78,
+        105,
+        151,
+        165,
+        177,
+        189,
+        202,
+        211,
+        225
+      ],
+      "gateway_adapter": [
+        12,
+        104,
+        244
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/auth.go",
+    "sha256": "9ff1936175be82885800438bbe49808856b462737c819968db4f45ad14a98fd9",
+    "dependencies": {
+      "rpc_protocol": [
+        252,
+        305,
+        337
+      ],
+      "gateway_adapter": [
+        388
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/browser_origin.go",
+    "sha256": "0a222ab6da7e84ac0200d9095a9ef2ac3a299da599fef4d0048cdaa0c85f9d92",
+    "dependencies": {
+      "application_identity": [
+        55
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/browser_origin_test.go",
+    "sha256": "69969290ea60a80fcdc9a18ca410f93f76463b257d77dad11bfb9451be8bd86d",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/cookie_compat_test.go",
+    "sha256": "210064cbb50f45b091eff9409450f1480e4a853f996561e8c40036b78d923aa4",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/csrf.go",
+    "sha256": "bb83a928a7941545011f0a804b967ab3402d6e223d9104bc0b0d06995bc418a4",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/csrf_cookie_compat_test.go",
+    "sha256": "37a5e410d1aa09a831194070c4248e13d151e5259128db5220d28617580ad24e",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/csrf_isolation_test.go",
+    "sha256": "688188edcba373b3c08dd5cc340d15d3bce9a9a836786a680a1dd3738f4da728",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/csrf_test.go",
+    "sha256": "6de182cd8aa8fa9efda795f09295a939ba7cbf53cf8735755df61988f9d129d3",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/logging.go",
+    "sha256": "0e99b725bf24fb5ba4d33208256e1b56a31486ddb6d5f83ed29c35b319e73524",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/login_page.go",
+    "sha256": "e4555f6e0ecdd0346da559f80065bb8119c978265d906f50f08e6702ace8defb",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/main.go",
+    "sha256": "4cf80f42f2452bf5d7c69e1dee00ab21aa087a1290d26ccb42ed3e69572423fd",
+    "dependencies": {
+      "gateway_adapter": [
+        476
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/main_test.go",
+    "sha256": "65bf560dc9d4fc452fea8daefe59ba004c5355f33dadb65e3f07ef89eded0b6c",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/origin_test.go",
+    "sha256": "21b144edd6fe2714442a9b2f9a4b0c8466fe4dbdd9eb9298d564d889df88d668",
+    "dependencies": {
+      "application_identity": [
+        14,
+        55
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/proxy.go",
+    "sha256": "7959187867fe98ce85592569978227f51fbcb219690421695c6f165a92fca154",
+    "dependencies": {
+      "rpc_protocol": [
+        127,
+        439
+      ],
+      "gateway_adapter": [
+        244,
+        437
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/proxy_test.go",
+    "sha256": "3ef03b3582db30440f4b2af2ab47d8b40cbc4d9d4c49ed70a9e1488b9653b660",
+    "dependencies": {
+      "rpc_protocol": [
+        36,
+        168
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/rotating_log.go",
+    "sha256": "d20804f5fd01938c2ff56d50b8d7727389c2796aa6a5cb898d74f795f4fb9150",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/rotating_log_test.go",
+    "sha256": "82c2dac6c09ee2b115356754088b1ec27aa67579aad14c2a15591a0d865c288a",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/security.go",
+    "sha256": "96d824aecd2bf06b04b21eccbd6d00b3432b2b96a4f75e0b36af6a8fa75c2180",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/security_proxy_test.go",
+    "sha256": "c406a7848bc751613671a2e0840c6a00102b014f4dd7fa440ae0a25137699a37",
+    "dependencies": {
+      "application_identity": [
+        40
+      ],
+      "rpc_protocol": [
+        26,
+        41,
+        70,
+        100
+      ],
+      "gateway_adapter": [
+        39
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/security_test.go",
+    "sha256": "4c2efeccc2cd0dfdd8c559ae504fa431b95cd983cb55a2d864fb5ecf07289f09",
+    "dependencies": {
+      "rpc_protocol": [
+        37,
+        59,
+        80
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/session.go",
+    "sha256": "9cba2cb64dc305aa9126d8927153361692b10e0395e777ef33d1ff170a7ad662",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/session_cleanup_test.go",
+    "sha256": "7cf01c303bbdf5b5a0b61616d51c18de46232b87cfd20b3ec0df8626d07a63e1",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/session_resolver.go",
+    "sha256": "bf4bcab8a06d2a851945a0c2acc86976d2c1b356628836e566cda678443cdca2",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/session_resolver_test.go",
+    "sha256": "eb04eb979ec8c30bf50111c62e653aa3e7bda43ed0dca0b5c4e9b7c04b3dc640",
+    "dependencies": {
+      "application_identity": [
+        14,
+        89,
+        170,
+        199,
+        230,
+        248
+      ],
+      "rpc_protocol": [
+        248
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/session_test.go",
+    "sha256": "9414f21002f369c33fe6873f662209d19155230f2687f9da9e29841b450ace3c",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/setup_page.go",
+    "sha256": "6ea3fb119218b70605d3bff75d3198057bbbca363a2ef11f9763ec466e799b78",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/cmd/gateway/setup_page_test.go",
+    "sha256": "f63b7a261eeecce91e405f7a9db1c566f597934490bafe2cef206695603e0a3f",
+    "dependencies": {
+      "application_identity": [
+        11,
+        12
+      ],
+      "rpc_protocol": [
+        34,
+        37
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/examples/demo/app/bin/demo-config.py",
+    "sha256": "b5155b19dc6b24b618ac967ad454692c710bfc1ed52825c8f73967cac5723ce8",
+    "dependencies": {
+      "configuration": [
+        126
+      ],
+      "filesystem": [
+        103,
+        107
+      ],
+      "permissions": [
+        139
+      ],
+      "relative_dependencies": [
+        115
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/build.sh",
+    "sha256": "75ad8b01b2d9bd55a9057b9c27b9b7fa6af7caad001a3efe8cbdcf22f60c5b92",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/config-compat.py",
+    "sha256": "f82c4130878b0afea6e5260fcb3375bfdc816563ce7c28a2359565102f072129",
+    "dependencies": {
+      "relative_dependencies": [
+        28,
+        29
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/config-schema-v2.py",
+    "sha256": "a961f7d24df7e389d4e1b392033d50ff476118f319fbee9ef4b2dd6d34646d59",
+    "dependencies": {
+      "relative_dependencies": [
+        24,
+        25
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/config-schema.py",
+    "sha256": "dd8443c4618bdf8f06dc11ec4139807cbc8ae52be266f3b017b4c7bae722dd19",
+    "dependencies": {
+      "application_identity": [
+        125
+      ],
+      "rpc_protocol": [
+        411
+      ],
+      "gateway_adapter": [
+        126,
+        363,
+        407
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/demo-icons.py",
+    "sha256": "4b069dcd94156af6882db2b9854bb26acd1b62a47b18d558b959411cc5691a97",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/gateway-control.py",
+    "sha256": "bb38e29af09877ede16173f6ad3c77d6f3629ec8a9f970a4129546125a82092d",
+    "dependencies": {
+      "configuration": [
+        805
+      ],
+      "filesystem": [
+        783,
+        788
+      ],
+      "permissions": [
+        70,
+        177,
+        328,
+        432,
+        703,
+        707
+      ],
+      "relative_dependencies": [
+        25,
+        26
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/gateway-runtime.py",
+    "sha256": "edebe0ce66b1c73efcbcd0c635b614e03f20ff260e6c39ac3783cbf1f72d9362",
+    "dependencies": {
+      "gateway_adapter": [
+        224,
+        250
+      ],
+      "filesystem": [
+        386,
+        391
+      ],
+      "relative_dependencies": [
+        16,
+        17
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/gateway-settings-v2.py",
+    "sha256": "dbff3f1fdc80a1d5a24cd21c8584e64d442d8091d4533279a1348b53725385d5",
+    "dependencies": {
+      "relative_dependencies": [
+        22,
+        23
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/generate-wizard-v2.py",
+    "sha256": "66fe8c8d3f53ec509442af4c9fed17050cb06d9c0789ac6960a4dbdb23de251a",
+    "dependencies": {
+      "application_identity": [
+        3,
+        16
+      ],
+      "relative_dependencies": [
+        25
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/generate-wizard-v3.py",
+    "sha256": "877708737a107144b7d4ad00216c0c4c15eab3ed90dd0797dbf7662150bb8877",
+    "dependencies": {
+      "application_identity": [
+        22
+      ],
+      "relative_dependencies": [
+        528
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/integrate.py",
+    "sha256": "b3a6f5f3aba290491a2172ec961343bd1b5b92c054206a58c32142c53abb327f",
+    "dependencies": {
+      "rpc_protocol": [
+        197
+      ],
+      "configuration": [
+        322
+      ],
+      "gateway_adapter": [
+        195
+      ],
+      "relative_dependencies": [
+        18,
+        465
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/native-integration.py",
+    "sha256": "d52b54ad584935d7e2e1b43331b2ac3f619ca7e8363f537ea19c46ba5630481b",
+    "dependencies": {
+      "application_identity": [
+        48,
+        68
+      ],
+      "configuration": [
+        153
+      ],
+      "filesystem": [
+        127,
+        128,
+        231,
+        232
+      ],
+      "permissions": [
+        151
+      ],
+      "relative_dependencies": [
+        16,
+        17,
+        133
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/package-demo.sh",
+    "sha256": "4238b2fb937c655cb75bd001ce9bde5f9da24746dd3f0eeb3ff9c0444fb8cc4c",
+    "dependencies": {
+      "application_identity": [
+        133
+      ],
+      "configuration": [
+        121,
+        131
+      ],
+      "relative_dependencies": [
+        67,
+        93,
+        102,
+        104,
+        108,
+        113,
+        117,
+        120,
+        121,
+        131,
+        134,
+        137,
+        141,
+        147,
+        251,
+        256,
+        259,
+        262
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/package-integration.py",
+    "sha256": "ce7bafee2454ca4d5d9c0cce3825b28a96f6f521b8d1e233de5aadc986750291",
+    "dependencies": {
+      "relative_dependencies": [
+        22,
+        23,
+        26,
+        27,
+        342,
+        344,
+        346,
+        348,
+        350
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/package-test.sh",
+    "sha256": "656ccc57d663248998d0066161620468a44b242b130aa2c56b18419aba07b94d",
+    "dependencies": {
+      "filesystem": [
+        264,
+        265
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/test-transmission-session.py",
+    "sha256": "60a1205fa2aa66a01f89918554eac52eb4fd008d2253ba69e2520b64c611a1c4",
+    "dependencies": {
+      "application_identity": [
+        23,
+        34,
+        355
+      ],
+      "core_program": [
+        368
+      ],
+      "rpc_protocol": [
+        48,
+        50,
+        150,
+        301,
+        353,
+        683,
+        732,
+        741
+      ],
+      "configuration": [
+        317
+      ],
+      "gateway_adapter": [
+        345,
+        615,
+        616
+      ],
+      "permissions": [
+        287,
+        289
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/scripts/test-transmission.py",
+    "sha256": "164bee83b9641bc882e6e2a2ac24d594e89fa28e281b0e8bb026f769c753ca8a",
+    "dependencies": {
+      "application_identity": [
+        23,
+        34,
+        302
+      ],
+      "core_program": [
+        199,
+        277
+      ],
+      "rpc_protocol": [
+        149,
+        233,
+        301,
+        353,
+        361,
+        380,
+        415,
+        421,
+        439,
+        445,
+        473,
+        514
+      ],
+      "configuration": [
+        250
+      ],
+      "gateway_adapter": [
+        205,
+        296,
+        394,
+        398
+      ],
+      "permissions": [
+        217,
+        219
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/templates/network-discovery.py",
+    "sha256": "815c8e8f0507bafab2da5605a9bae118ad11dbffbbc62a8c7324123f8d32a774",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-authorization.py",
+    "sha256": "0dbc29a86c458ade0e50f29823a7a5b039c7c389c97f0bf42f47cebf06e7fc22",
+    "dependencies": {
+      "application_identity": [
+        17
+      ],
+      "rpc_protocol": [
+        57,
+        278,
+        333,
+        346
+      ],
+      "configuration": [
+        53,
+        54
+      ],
+      "permissions": [
+        51
+      ],
+      "relative_dependencies": [
+        20,
+        388
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-authorized-transaction.py",
+    "sha256": "095a74299aa7bb13f574904b0a9e21d8dff013f39cf25db73b4db88280f9355e",
+    "dependencies": {
+      "application_identity": [
+        17
+      ],
+      "filesystem": [
+        570,
+        593
+      ],
+      "relative_dependencies": [
+        19,
+        43,
+        549
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-compat.py",
+    "sha256": "a07dd6c1b5372eb70f11742cca6ca9309b81929e531b0cce65bcb9dc95fad8ec",
+    "dependencies": {
+      "configuration": [
+        413,
+        437,
+        452
+      ],
+      "relative_dependencies": [
+        18
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-confirmation.py",
+    "sha256": "c2fa379a7635eadf304bcae9a898f2627352ac26bc1fb32a1647d786cc93c341",
+    "dependencies": {
+      "application_identity": [
+        18
+      ],
+      "rpc_protocol": [
+        46,
+        189
+      ],
+      "configuration": [
+        42,
+        43
+      ],
+      "permissions": [
+        40,
+        275
+      ],
+      "relative_dependencies": [
+        22
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-console.py",
+    "sha256": "e1ea5a2ae848c7321b6a0f3220a9f74474f5abafa0661137354b6bbaf1e895e1",
+    "dependencies": {
+      "application_identity": [
+        14
+      ],
+      "filesystem": [
+        416,
+        417
+      ],
+      "relative_dependencies": [
+        16,
+        459,
+        482,
+        486
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-planner.py",
+    "sha256": "1e002ab623dc653d882a72194ca550d835442c209642bb5a1ac1b3bcc44d56ae",
+    "dependencies": {
+      "application_identity": [
+        17
+      ],
+      "rpc_protocol": [
+        317
+      ],
+      "configuration": [
+        65,
+        69
+      ],
+      "filesystem": [
+        83
+      ],
+      "relative_dependencies": [
+        25,
+        31
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-schema-v2.py",
+    "sha256": "0177a5f83bf7bf768874c5028ef4fe1a4d506083fd3c8b4ba0dac1ed43b4be5e",
+    "dependencies": {
+      "relative_dependencies": [
+        13
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-schema.py",
+    "sha256": "fbe09d124e5fd78a3060ccf6e2cd0d7bb258fde14ab67242ea654e90a38e2eff",
+    "dependencies": {
+      "application_identity": [
+        37,
+        38
+      ],
+      "rpc_protocol": [
+        40
+      ],
+      "configuration": [
+        278,
+        291,
+        302,
+        313
+      ],
+      "relative_dependencies": [
+        13,
+        17
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-transaction-v2.py",
+    "sha256": "f50e154c6e3c033895e59b893083c3bbd97f4fac8c8899c7655c3843e5c7df43",
+    "dependencies": {
+      "application_identity": [
+        18
+      ],
+      "filesystem": [
+        55,
+        56,
+        78,
+        479
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-transaction.py",
+    "sha256": "477af5c0fb4035f68469ef17f0fff974fa6cacac1da9059f9a200f6e3e8197c1",
+    "dependencies": {
+      "application_identity": [
+        14
+      ],
+      "rpc_protocol": [
+        41,
+        145,
+        297
+      ],
+      "configuration": [
+        401
+      ],
+      "relative_dependencies": [
+        16
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-worker.py",
+    "sha256": "9a07746d84c571687f4713db367d580d3bf9f7e26b9e70b0be8fede0a840acf8",
+    "dependencies": {
+      "application_identity": [
+        18
+      ],
+      "filesystem": [
+        280,
+        302
+      ],
+      "relative_dependencies": [
+        20
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-config-writer-lock.py",
+    "sha256": "f9009cd252b9714f1a5524069403878718e98fe07792853ab2c7343ed7b2138d",
+    "dependencies": {
+      "application_identity": [
+        15
+      ],
+      "filesystem": [
+        43
+      ],
+      "permissions": [
+        158,
+        188,
+        275,
+        315,
+        336
+      ],
+      "relative_dependencies": [
+        17
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-console-tty.py",
+    "sha256": "49fc4b233286aaead4c44cafaf430c52d77a5da324a2b1fa6c56da3d3032bbdf",
+    "dependencies": {
+      "application_identity": [
+        30
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-controller-pipeline.py",
+    "sha256": "0aa2172de16411d32689147da87d2867e6b8c4fd1d26fd4040081cbb369ec43d",
+    "dependencies": {
+      "application_identity": [
+        15
+      ],
+      "filesystem": [
+        44,
+        45
+      ],
+      "relative_dependencies": [
+        19
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-core-frozen-writer.py",
+    "sha256": "28068136e0d69b2f697dc560cf8fed4f473ae058ae249858740cf12b5c343267",
+    "dependencies": {
+      "application_identity": [
+        16
+      ],
+      "rpc_protocol": [
+        51,
+        54,
+        111,
+        424
+      ],
+      "configuration": [
+        48
+      ],
+      "permissions": [
+        43,
+        517
+      ],
+      "relative_dependencies": [
+        18,
+        499
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-core-incremental.py",
+    "sha256": "7bab57b7d93b3d789879c452459a6871f4833a629eef00ff37a363de9db893d2",
+    "dependencies": {
+      "application_identity": [
+        17
+      ],
+      "permissions": [
+        55
+      ],
+      "relative_dependencies": [
+        19,
+        36
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-core-patch.py",
+    "sha256": "3f54601b97ebbd87b72586e3ae18623fdd36541e87e35acaba2b4cafb4596a40",
+    "dependencies": {
+      "application_identity": [
+        14
+      ],
+      "rpc_protocol": [
+        35,
+        399,
+        418,
+        426
+      ],
+      "relative_dependencies": [
+        16,
+        468
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-core-plan.py",
+    "sha256": "edac583861e6a9962283fcc949d69def9397b470f1a642aba3f854ce44aec8ae",
+    "dependencies": {
+      "application_identity": [
+        19
+      ],
+      "rpc_protocol": [
+        147,
+        160
+      ],
+      "configuration": [
+        46
+      ],
+      "filesystem": [
+        56
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-core-port-probe.py",
+    "sha256": "ebdd148eb430084d2d1c916ac493d916d98dcf30fa45f8caeca23930bd811d78",
+    "dependencies": {
+      "application_identity": [
+        15
+      ],
+      "relative_dependencies": [
+        17
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-crash-consistency.py",
+    "sha256": "8f8342baaca79a839e648405aa6e1762218cff5e7496fd2134d930cf3fcaddd5",
+    "dependencies": {
+      "application_identity": [
+        29
+      ],
+      "rpc_protocol": [
+        856,
+        862
+      ],
+      "configuration": [
+        182,
+        301,
+        337,
+        340,
+        348,
+        664,
+        722,
+        852,
+        855,
+        856,
+        868,
+        901,
+        1160,
+        1161,
+        1175,
+        1227,
+        1432,
+        1433,
+        1450,
+        1451,
+        1462,
+        1478,
+        1506,
+        1507,
+        1518,
+        1550,
+        1551,
+        1559,
+        1589,
+        1590,
+        1623,
+        1646
+      ],
+      "permissions": [
+        83,
+        299,
+        330,
+        894
+      ],
+      "relative_dependencies": [
+        54,
+        58,
+        62
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-demo.py",
+    "sha256": "79171d75a51ca1e948e11b3aae03206632d621b9c3a24079fed95a5e1186e1a0",
+    "dependencies": {
+      "relative_dependencies": [
+        14,
+        18
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-fnos-root-permissions.py",
+    "sha256": "981681ac8e9af99a45b6fa3600ab2ab9015b17efe461ea8ca82bbe38cf7fb1b1",
+    "dependencies": {
+      "application_identity": [
+        17,
+        29,
+        78,
+        79,
+        95,
+        173,
+        185
+      ],
+      "filesystem": [
+        29
+      ],
+      "permissions": [
+        73,
+        114,
+        115,
+        147
+      ],
+      "relative_dependencies": [
+        35
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-frozen-transaction.py",
+    "sha256": "9baf9487c760d8de9af237892643e54c67135fd3156970a89409192934f42fd9",
+    "dependencies": {
+      "application_identity": [
+        16
+      ],
+      "rpc_protocol": [
+        577,
+        579,
+        604,
+        628
+      ],
+      "permissions": [
+        59
+      ],
+      "relative_dependencies": [
+        18,
+        27,
+        44
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-gateway-control.py",
+    "sha256": "de3623a386c636848ca2af2847d8a6ce1bc6fc98f54a29aab7ae89db561150cf",
+    "dependencies": {
+      "relative_dependencies": [
+        15
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-gateway-independent.py",
+    "sha256": "c43ecc28122105f0cdc8aa767ecb076c15f44c9b034c62cc24ff18618f948b7d",
+    "dependencies": {
+      "application_identity": [
+        17
+      ],
+      "configuration": [
+        96
+      ],
+      "relative_dependencies": [
+        19
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-gateway-runtime.py",
+    "sha256": "a0c4960651a975d53aae2c8f3eac799057f237bb1e90120d4f63c22621f0d941",
+    "dependencies": {
+      "application_identity": [
+        90,
+        91
+      ],
+      "rpc_protocol": [
+        93
+      ],
+      "filesystem": [
+        398,
+        418
+      ],
+      "relative_dependencies": [
+        15,
+        19
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-gateway-settings-v2.py",
+    "sha256": "4972db8e32a5a0b6d1c370b6f6614250d011d51a87492a7ebd98b6495aa16004",
+    "dependencies": {
+      "configuration": [
+        739
+      ],
+      "relative_dependencies": [
+        21
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-gateway-settings.py",
+    "sha256": "4d8f657e7220e590bd7f6bba05b0356dc6030737f1482e2eb59a3eb949a981c3",
+    "dependencies": {
+      "application_identity": [
+        17
+      ],
+      "configuration": [
+        319,
+        333,
+        357,
+        392,
+        431
+      ],
+      "relative_dependencies": [
+        20
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-generic-schema-runtime.py",
+    "sha256": "ea4dcfb99897b495f861ae7b07b49fe96424bff5d73b91fa9938bf6296ac36ec",
+    "dependencies": {
+      "configuration": [
+        167
+      ],
+      "relative_dependencies": [
+        25,
+        97,
+        607
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-integrator.py",
+    "sha256": "b0c5bebfcad7f6aac2fcc5314cf0587947506c051c0f07af8dc9caadcc7574fe",
+    "dependencies": {
+      "application_identity": [
+        79,
+        80,
+        101,
+        102
+      ],
+      "rpc_protocol": [
+        82
+      ],
+      "configuration": [
+        273,
+        290,
+        299
+      ],
+      "relative_dependencies": [
+        13
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-journal-integration.py",
+    "sha256": "7780139fd0438d9d12639268491f71be1f09b2a49878446e4f5dfa4c4d4a3ac2",
+    "dependencies": {
+      "application_identity": [
+        23
+      ],
+      "rpc_protocol": [
+        65,
+        196
+      ],
+      "configuration": [
+        57,
+        61,
+        87,
+        152,
+        164,
+        165,
+        170,
+        180,
+        181,
+        218,
+        247,
+        266,
+        314,
+        380,
+        386
+      ],
+      "permissions": [
+        54,
+        522
+      ],
+      "relative_dependencies": [
+        25,
+        29,
+        272
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-lifecycle-control.py",
+    "sha256": "8673b89c3143ea8e37983d56e8a41ee2e2e42bc0c0834e142383a442349d2e6a",
+    "dependencies": {
+      "application_identity": [
+        20
+      ],
+      "configuration": [
+        66,
+        324
+      ],
+      "filesystem": [
+        73,
+        74
+      ],
+      "permissions": [
+        57,
+        63
+      ],
+      "relative_dependencies": [
+        23,
+        27
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-lifecycle-recovery-gate.py",
+    "sha256": "4291d3abde416434c373fc6f120886c4b5d4a6d8c21f41977c902cdd2e97f1d6",
+    "dependencies": {
+      "application_identity": [
+        25,
+        71
+      ],
+      "rpc_protocol": [
+        82
+      ],
+      "configuration": [
+        76,
+        77,
+        122,
+        128,
+        133,
+        378,
+        1361
+      ],
+      "permissions": [
+        74,
+        115,
+        355,
+        412
+      ],
+      "relative_dependencies": [
+        27,
+        31,
+        35,
+        39,
+        530,
+        562
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-mutation-process.py",
+    "sha256": "64bd928c4e2a25614fb6fc4f98075192bcbc43d2b73ce8fbcd8e92fe6ecd5866",
+    "dependencies": {
+      "application_identity": [
+        21
+      ],
+      "relative_dependencies": [
+        25,
+        328,
+        585
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-native-environment.py",
+    "sha256": "2e71098a0f7164eed37718da6e521816ca2be33051d73b30ffe9a6f5e7438697",
+    "dependencies": {
+      "application_identity": [
+        14,
+        58
+      ],
+      "filesystem": [
+        39,
+        40,
+        71,
+        180
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-native-integration.py",
+    "sha256": "e3314257328d75b3af179a47cb41632df5037ffbc48680aaeb0b0a7467fb3e0c",
+    "dependencies": {
+      "application_identity": [
+        34,
+        35,
+        39,
+        40,
+        121,
+        141,
+        269,
+        293
+      ],
+      "relative_dependencies": [
+        13,
+        17
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-native-lock-inheritance.py",
+    "sha256": "2cb2dd4b40ac6ecaf5798ca2a7fd1f877528d7fc5170b8938b7085f9ce8f77ea",
+    "dependencies": {
+      "application_identity": [
+        15,
+        556
+      ],
+      "filesystem": [
+        48,
+        49,
+        106,
+        123,
+        181,
+        518,
+        683,
+        684
+      ],
+      "relative_dependencies": [
+        17,
+        21,
+        499,
+        559,
+        566
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-native-upgrade-compat.py",
+    "sha256": "ea837fea752283450dec19fce13c44c4d929231a2ec3d6609e9822bba7656032",
+    "dependencies": {
+      "application_identity": [
+        15
+      ],
+      "rpc_protocol": [
+        39
+      ],
+      "configuration": [
+        36,
+        106
+      ],
+      "filesystem": [
+        46,
+        47,
+        119
+      ],
+      "permissions": [
+        32,
+        33,
+        246
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-network-discovery.py",
+    "sha256": "6e9775b66faf216b8e02a752a9caca3246381c1de440ece532619fa89b7ec19f",
+    "dependencies": {
+      "relative_dependencies": [
+        8
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-package-integration.py",
+    "sha256": "f90d7c8c17817f432effc029773a2aa8188cb953c132f59a412f5d691a31f07b",
+    "dependencies": {
+      "relative_dependencies": [
+        13,
+        17
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-recovery-executor.py",
+    "sha256": "9ae820781c5694b2ed92374d604f7e9205f4cd8726f8edcbf659d02cfdf42d5f",
+    "dependencies": {
+      "application_identity": [
+        15
+      ],
+      "rpc_protocol": [
+        61,
+        264,
+        326
+      ],
+      "configuration": [
+        53,
+        57,
+        155,
+        158,
+        160,
+        181,
+        188,
+        193,
+        207,
+        212,
+        560,
+        607,
+        692,
+        954,
+        962,
+        971,
+        977
+      ],
+      "permissions": [
+        50,
+        152,
+        583,
+        600,
+        912,
+        947,
+        1128
+      ],
+      "relative_dependencies": [
+        17,
+        29,
+        33
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-recovery-maintenance.py",
+    "sha256": "0e66c31649cddd6872628a52d7fa17298f8125fff524265ea35be9438ba26182",
+    "dependencies": {
+      "application_identity": [
+        17
+      ],
+      "rpc_protocol": [
+        92
+      ],
+      "configuration": [
+        87,
+        89,
+        160,
+        167,
+        175,
+        389
+      ],
+      "filesystem": [
+        53,
+        54
+      ],
+      "permissions": [
+        38,
+        42,
+        85,
+        151
+      ],
+      "relative_dependencies": [
+        69
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-recovery-safety.py",
+    "sha256": "ae028ca8c8a6063d091ffb04f359e1b96ce37c5d5b27749cf1386b84bd47471e",
+    "dependencies": {
+      "application_identity": [
+        13
+      ],
+      "configuration": [
+        42,
+        44,
+        68,
+        72,
+        107,
+        124,
+        143,
+        147,
+        163,
+        295,
+        331,
+        343,
+        352,
+        364
+      ],
+      "permissions": [
+        37
+      ],
+      "relative_dependencies": [
+        15
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-restore-config-entry.py",
+    "sha256": "579a4a391f8a938ef35e82ad3071a1043bf749ecc3f762d2c820837e860a21e5",
+    "dependencies": {
+      "application_identity": [
+        15
+      ],
+      "rpc_protocol": [
+        63,
+        64
+      ],
+      "configuration": [
+        56,
+        96
+      ],
+      "filesystem": [
+        73,
+        74,
+        88
+      ],
+      "permissions": [
+        35,
+        38,
+        44,
+        45,
+        206
+      ],
+      "relative_dependencies": [
+        17,
+        31,
+        32,
+        90,
+        107
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-rpc-timewait-regression.py",
+    "sha256": "fe19a2519131378d6a9af3a7e757f3db77e97d5df5b35a2bed90a732c6a57232",
+    "dependencies": {
+      "application_identity": [
+        16
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-service-control-entry.py",
+    "sha256": "83e5b259b00f9115e7d081fbf0766edf48aa75a9b16c3e7beffbb22606ca758f",
+    "dependencies": {
+      "application_identity": [
+        26
+      ],
+      "core_program": [
+        890
+      ],
+      "rpc_protocol": [
+        873
+      ],
+      "configuration": [
+        290,
+        297,
+        307,
+        870
+      ],
+      "filesystem": [
+        74,
+        75,
+        145,
+        146,
+        172,
+        896,
+        909
+      ],
+      "permissions": [
+        53,
+        56,
+        59,
+        283,
+        582,
+        868,
+        880
+      ],
+      "relative_dependencies": [
+        31,
+        35,
+        92,
+        175,
+        911
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-service-launch.py",
+    "sha256": "3fa98fbdd2c7d74faa62dfff6e2e49e3f03864795245be1718f5d6b115e88500",
+    "dependencies": {
+      "application_identity": [
+        19
+      ],
+      "permissions": [
+        420
+      ],
+      "relative_dependencies": [
+        23,
+        468,
+        546
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-service-pipeline.py",
+    "sha256": "86371210b08a9b700c8f902280a6cbc58b30000078160def180d41c6cf216310",
+    "dependencies": {
+      "application_identity": [
+        19
+      ],
+      "relative_dependencies": [
+        23,
+        522
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-setup-debug.py",
+    "sha256": "026c30e7ac88fe24ad7b1453ce37fb8cb41db6cc96ddfe1310bc7af8b5f35d8c",
+    "dependencies": {
+      "application_identity": [
+        20
+      ],
+      "rpc_protocol": [
+        56,
+        217
+      ],
+      "configuration": [
+        41,
+        42
+      ],
+      "filesystem": [
+        73
+      ],
+      "permissions": [
+        39
+      ],
+      "relative_dependencies": [
+        23
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-structured-authorization.py",
+    "sha256": "1d556044e68dac0d7462ea066ee0d27340d7ce2e920b7c2e2525ccbf148a6072",
+    "dependencies": {
+      "application_identity": [
+        14
+      ],
+      "relative_dependencies": [
+        16,
+        20,
+        24
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-transaction-journal.py",
+    "sha256": "5b2604d635aaaa5d3641a73976d55240a662015b762879e799e682318426d091",
+    "dependencies": {
+      "application_identity": [
+        21
+      ],
+      "rpc_protocol": [
+        376
+      ],
+      "configuration": [
+        70,
+        78,
+        97,
+        194,
+        203,
+        204,
+        215,
+        220,
+        234,
+        242,
+        249,
+        255,
+        266,
+        272,
+        282,
+        302,
+        311,
+        328,
+        340,
+        361,
+        362,
+        369,
+        375,
+        380,
+        392,
+        393,
+        422,
+        434,
+        483,
+        491,
+        688,
+        768
+      ],
+      "permissions": [
+        53
+      ],
+      "relative_dependencies": [
+        18
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-transaction-lock-inheritance.py",
+    "sha256": "76b634c0c2bfc7b5264d7799371c55a90ab1508f3c5a96e1d2705de041d50000",
+    "dependencies": {
+      "application_identity": [
+        17
+      ],
+      "permissions": [
+        51
+      ],
+      "relative_dependencies": [
+        19,
+        23
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-transaction-recovery.py",
+    "sha256": "9b935b7febac11f3fa3c1a7faacab8a95ba77035b0158fb586d6c81156ee22db",
+    "dependencies": {
+      "application_identity": [
+        17
+      ],
+      "rpc_protocol": [
+        55
+      ],
+      "configuration": [
+        50,
+        52,
+        84,
+        85,
+        88,
+        102,
+        134,
+        255,
+        256,
+        277,
+        296,
+        325,
+        351,
+        359,
+        369,
+        443,
+        624,
+        663,
+        699,
+        772,
+        778
+      ],
+      "permissions": [
+        48,
+        78,
+        428,
+        557,
+        633,
+        744
+      ],
+      "relative_dependencies": [
+        19
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-transmission-schema-runtime.py",
+    "sha256": "2836bc476e54e014a939451ee2a3da17d085d1fb5fc98d94984aa7039096288e",
+    "dependencies": {
+      "application_identity": [
+        19
+      ],
+      "rpc_protocol": [
+        92,
+        326
+      ],
+      "configuration": [
+        69,
+        70
+      ],
+      "filesystem": [
+        143
+      ],
+      "relative_dependencies": [
+        22,
+        65
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-unified-cleanup.py",
+    "sha256": "a1fbbf38bf05bb2f40540b49ec78f2e3c5f497f2284d21255c010d0cdf0eb4b1",
+    "dependencies": {
+      "application_identity": [
+        14
+      ],
+      "configuration": [
+        47,
+        74,
+        78,
+        88,
+        355,
+        380,
+        431,
+        472
+      ],
+      "permissions": [
+        45,
+        67,
+        300
+      ],
+      "relative_dependencies": [
+        16,
+        20,
+        24
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-unified-rollback.py",
+    "sha256": "a1c5bf0e4d195885186ff4ad3675a4debae2c0b39f1df806ea885580c3c9e74c",
+    "dependencies": {
+      "application_identity": [
+        15
+      ],
+      "rpc_protocol": [
+        56,
+        255,
+        295,
+        386
+      ],
+      "configuration": [
+        144,
+        145,
+        148,
+        421,
+        495,
+        544
+      ],
+      "permissions": [
+        48
+      ],
+      "relative_dependencies": [
+        17,
+        21,
+        25
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-unified-schema-v2.py",
+    "sha256": "432cf82f7e4a5a1e2d2ceb068edc02d40989699000195197ef351a22169f1552",
+    "dependencies": {
+      "application_identity": [
+        16
+      ],
+      "rpc_protocol": [
+        353
+      ],
+      "configuration": [
+        791,
+        828,
+        843,
+        950,
+        974,
+        980,
+        1044,
+        1075,
+        1137
+      ],
+      "permissions": [
+        789,
+        1073
+      ],
+      "relative_dependencies": [
+        18,
+        22,
+        26,
+        30
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-v2-lock-inheritance.py",
+    "sha256": "8740b3efafefeb1f3cd45dc110ca128da41703b01f750f590dae1f5f3025601e",
+    "dependencies": {
+      "application_identity": [
+        21
+      ],
+      "filesystem": [
+        51,
+        52,
+        455,
+        551
+      ],
+      "permissions": [
+        543
+      ],
+      "relative_dependencies": [
+        26,
+        43,
+        408,
+        457
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-wizard-input-v3.py",
+    "sha256": "7ea824d20d3cd2c4249a975258212e2fe038ff7046bb53dc53d8c782cdbc0e2c",
+    "dependencies": {
+      "application_identity": [
+        18
+      ],
+      "relative_dependencies": [
+        22
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-wizard-input.py",
+    "sha256": "0255c23a19a98527af75d5cc26ccb90fe9e1db5cdca623d9757332d182fb93d8",
+    "dependencies": {
+      "application_identity": [
+        12
+      ],
+      "filesystem": [
+        316,
+        317
+      ],
+      "relative_dependencies": [
+        14
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-wizard-integration.py",
+    "sha256": "0be9ebe7cb0405a514522e878475a47e02b021bc1c51563afd1b773c97425481",
+    "dependencies": {
+      "application_identity": [
+        13,
+        239,
+        318
+      ],
+      "configuration": [
+        371
+      ],
+      "relative_dependencies": [
+        17,
+        219,
+        300
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-wizard-planner-v2.py",
+    "sha256": "4870eef242af5f642d2d6ed44faeaedf3bec2d9bbff16d5d29419b27ddc31344",
+    "dependencies": {
+      "application_identity": [
+        17
+      ],
+      "rpc_protocol": [
+        581,
+        612
+      ],
+      "configuration": [
+        145,
+        149
+      ],
+      "filesystem": [
+        128,
+        131
+      ],
+      "relative_dependencies": [
+        20,
+        36
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-wizard-v2.py",
+    "sha256": "ed96733c5d89498a230eb519408017f46e2699eb90811175d626dbebc293c565",
+    "dependencies": {
+      "application_identity": [
+        16
+      ],
+      "relative_dependencies": [
+        25
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-wizard-v3.py",
+    "sha256": "22b774255488c01c9fea1a214ba707efc2fc8e19b6eda7060b136f9b7061fc5f",
+    "dependencies": {
+      "relative_dependencies": [
+        19,
+        21,
+        316
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/gateway/source/tests/test-worker-fd.py",
+    "sha256": "6db8c21bd9c0877a6dad0186fdb5d9a4b4d1f73eeecb619ca4ec38f202ffd925",
+    "dependencies": {
+      "application_identity": [
+        16
+      ],
+      "relative_dependencies": [
+        31
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/lifecycle/lifecycle-control.py",
+    "sha256": "5d6976f7d456261a745abea1b6ce15930241d6317d732e5ce7225eea9c1edce2",
+    "dependencies": {
+      "application_identity": [
+        124,
+        137,
+        140
+      ],
+      "configuration": [
+        555
+      ],
+      "filesystem": [
+        124,
+        175,
+        179,
+        238,
+        239
+      ],
+      "permissions": [
+        109,
+        115,
+        130,
+        135,
+        145,
+        157,
+        199,
+        369,
+        377,
+        378,
+        382
+      ],
+      "relative_dependencies": [
+        297,
+        298,
+        474,
+        475,
+        597,
+        598,
+        640
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/lifecycle/service-control-entry.py",
+    "sha256": "6b9f80664c618683920d28e44b9ed592cdb5dd0da8f9af0e8bf5be668090143b",
+    "dependencies": {
+      "filesystem": [
+        67,
+        71
+      ],
+      "relative_dependencies": [
+        92,
+        93,
+        174,
+        175,
+        198
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/logging/log-writer.py",
+    "sha256": "36930b43dc03bbf4a78cb6428eed15f4a038c9e20a3b3797869640a72548e7b9",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/security/config-writer-lock.py",
+    "sha256": "eaa86f1d1461b8350a7afc3695f5bf86083838367a7e77f87440476dc69dde60",
+    "dependencies": {
+      "relative_dependencies": [
+        16,
+        17,
+        27,
+        28
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/security/mutation-process.py",
+    "sha256": "653a461d4deb54a866b6f831aa06d4ec4070090c509dd48d934110fbfd737475",
+    "dependencies": {
+      "application_identity": [
+        92,
+        105,
+        108
+      ],
+      "filesystem": [
+        92
+      ],
+      "permissions": [
+        77,
+        83,
+        98,
+        103,
+        113,
+        125,
+        151,
+        178,
+        179,
+        182,
+        183
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/service/service-launch.py",
+    "sha256": "cd818f0550f17dced44ab8bd3ab11bc2bcee14783b693e1a587df67758260629",
+    "dependencies": {
+      "permissions": [
+        131
+      ],
+      "relative_dependencies": [
+        28,
+        29,
+        32,
+        33
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/service/service-pipeline.py",
+    "sha256": "8061517e0642ecd630909c99ae6f79ecb956f39b043a29763b17ba06560f977d",
+    "dependencies": {
+      "core_program": [
+        241
+      ],
+      "filesystem": [
+        196,
+        197
+      ],
+      "relative_dependencies": [
+        24,
+        25,
+        28
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/transaction/config-authorized-transaction.py",
+    "sha256": "7f8da951b1b59087414a8fab52f0cd5eeecbe834d8a8e9fef4d07aff4e25a1ef",
+    "dependencies": {
+      "filesystem": [
+        171,
+        172
+      ],
+      "permissions": [
+        87,
+        88
+      ],
+      "relative_dependencies": [
+        239,
+        260,
+        308
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/transaction/config-confirmation.py",
+    "sha256": "5ba867e0c7a789e54fb026d7c579061f821b921291e90f30b30ce4b99588f936",
+    "dependencies": {
+      "configuration": [
+        110,
+        111,
+        137
+      ],
+      "permissions": [
+        191,
+        201,
+        202,
+        214
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/transaction/recovery-executor.py",
+    "sha256": "ab28f05aa3c3308d946d3b016e17380242941af0622f631f7082a4dc3f481f05",
+    "dependencies": {
+      "configuration": [
+        56,
+        57,
+        233,
+        234,
+        305
+      ],
+      "permissions": [
+        72,
+        74
+      ],
+      "relative_dependencies": [
+        23,
+        24,
+        31,
+        32,
+        83,
+        84,
+        425
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/transaction/recovery-maintenance.py",
+    "sha256": "7fa39505ec86691250bc3b9f7de42a3b6e494b16fd07d5a8ad91c571e56bf944",
+    "dependencies": {
+      "application_identity": [
+        158
+      ],
+      "filesystem": [
+        49,
+        53
+      ],
+      "relative_dependencies": [
+        33,
+        34,
+        37,
+        38
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/transaction/transaction-journal.py",
+    "sha256": "cee7db3d87d567135c4dd3833b515fdac1a459fe91c65e22e597e91a0ed19e25",
+    "dependencies": {
+      "application_identity": [
+        143,
+        156,
+        159
+      ],
+      "configuration": [
+        47,
+        48,
+        401,
+        529,
+        536
+      ],
+      "filesystem": [
+        143
+      ],
+      "permissions": [
+        128,
+        134,
+        149,
+        154,
+        164,
+        176,
+        197,
+        204,
+        253
+      ],
+      "relative_dependencies": [
+        1098
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "framework/transaction/transaction-recovery.py",
+    "sha256": "35c36c710f946cf39034a3a75747803530b903dc85d776601e91513391c01ffa",
+    "dependencies": {
+      "configuration": [
+        189,
+        190
+      ],
+      "filesystem": [
+        668
+      ],
+      "permissions": [
+        199
+      ],
+      "relative_dependencies": [
+        26,
+        27
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "builder/architecture.sh",
+    "sha256": "251fa1fa279381c0563bc28f711fcefc80b4aba4aa22a8871e738460f8362466",
+    "dependencies": {
+      "application_identity": [
+        3,
+        60
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "builder/build-isolated-multiarch.sh",
+    "sha256": "a1e7d69ef0b3074f50da8a08d6cacf846d630e0d99edfe6e15540b6ab7e1f7fe",
+    "dependencies": {
+      "application_identity": [
+        56,
+        130
+      ],
+      "gateway_adapter": [
+        108,
+        120,
+        121,
+        159,
+        185
+      ],
+      "relative_dependencies": [
+        49
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "builder/multiarch-build.sh",
+    "sha256": "aec8229008ecece94cb187ecc025a0e6038a67e97074fdef623cf70cf365bdaf",
+    "dependencies": {
+      "application_identity": [
+        61,
+        113,
+        115
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "builder/normalize-fpk.py",
+    "sha256": "c5e13c2bf3c9aebebfe62ce35bd3c185c8f166b2ee92fe4647b7b0fcc8aae4d3",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "builder/package-original.sh",
+    "sha256": "145eceab851c1b504a0dcaa540bb3c6a58e0d72c81667e0e9b4d52cc3ab108ad",
+    "dependencies": {
+      "application_identity": [
+        6,
+        14,
+        118,
+        126,
+        128,
+        130
+      ],
+      "core_program": [
+        63,
+        64
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "builder/release.sh",
+    "sha256": "0de0519042d14b4fde804d1110598b6d5d0f3bbd8745c3b2d79ada7d1cbefa91",
+    "dependencies": {
+      "application_identity": [
+        8,
+        54
+      ],
+      "gateway_adapter": [
+        31,
+        58
+      ]
+    },
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "builder/validate-elf.py",
+    "sha256": "80309c4e92d9c358fc1e7302cbacf66315481c490e80bee0b31667dbbcdf8412",
+    "dependencies": {},
+    "status": "candidate_review_required"
+  },
+  {
+    "path": "builder/verify-fpk.sh",
+    "sha256": "0e4b9f23242cdbf72d13b07100b8c0caea1035f0cfd7b023ed50f51271fc8771",
+    "dependencies": {
+      "core_program": [
+        70
+      ]
+    },
+    "status": "candidate_review_required"
+  }
+]

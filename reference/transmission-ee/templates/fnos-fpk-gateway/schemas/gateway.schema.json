@@ -1,0 +1,146 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "fnOS FPK Gateway Configuration",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schema_version",
+        "application",
+        "gateway",
+        "upstream",
+        "authentication",
+        "logging"
+    ],
+    "properties": {
+        "schema_version": {
+            "const": 1
+        },
+        "application": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "appname",
+                "title"
+            ],
+            "properties": {
+                "appname": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{1,63}$"
+                },
+                "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                }
+            }
+        },
+        "gateway": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "enabled",
+                "prefix",
+                "socket",
+                "public_origins",
+                "allow_http"
+            ],
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "prefix": {
+                    "type": "string",
+                    "pattern": "^/app/[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+                },
+                "socket": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9._-]+\\.sock$"
+                },
+                "public_origins": {
+                    "type": "array",
+                    "maxItems": 32,
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https?://"
+                    }
+                },
+                "allow_http": {
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "upstream": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "host",
+                "port",
+                "entry",
+                "adapter"
+            ],
+            "properties": {
+                "host": {
+                    "const": "127.0.0.1"
+                },
+                "port": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 65535
+                },
+                "entry": {
+                    "type": "string",
+                    "pattern": "^/"
+                },
+                "adapter": {
+                    "enum": [
+                        "generic",
+                        "transmission"
+                    ]
+                }
+            }
+        },
+        "authentication": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "mode",
+                "session_lifetime_seconds",
+                "session_idle_seconds",
+                "max_sessions"
+            ],
+            "properties": {
+                "mode": {
+                    "enum": [
+                        "none",
+                        "basic-session"
+                    ]
+                },
+                "session_lifetime_seconds": {
+                    "const": 28800
+                },
+                "session_idle_seconds": {
+                    "const": 1800
+                },
+                "max_sessions": {
+                    "const": 128
+                }
+            }
+        },
+        "logging": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "debug"
+            ],
+            "properties": {
+                "debug": {
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        }
+    }
+}

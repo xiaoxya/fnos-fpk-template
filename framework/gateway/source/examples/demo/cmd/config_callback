@@ -1,0 +1,16 @@
+#!/bin/bash
+
+set -euo pipefail
+umask 077
+
+APP="${TRIM_APPDEST:?}"
+VAR="${TRIM_PKGVAR:?}"
+
+unset LD_LIBRARY_PATH LD_PRELOAD
+
+exec flock \
+    --exclusive \
+    --timeout 120 \
+    --close \
+    "$VAR/demo-lifecycle.lock" \
+    python3 "$APP/bin/demo-config.py" apply

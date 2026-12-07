@@ -1,0 +1,11 @@
+#!/bin/bash -p
+set -eu
+umask 077
+
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+unset LD_LIBRARY_PATH LD_PRELOAD LD_AUDIT
+unset BASH_ENV ENV PYTHONPATH PYTHONHOME
+
+APP="${TRIM_APPDEST:?}"
+
+exec /usr/bin/python3 -I "$APP/bin/lifecycle-control.py" install

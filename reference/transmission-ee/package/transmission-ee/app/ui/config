@@ -1,0 +1,17 @@
+{
+    ".url": {
+        "transmission-ee.Application": {
+            "title": "Transmission EE",
+            "icon": "images/icon_{0}.png",
+            "type": "url",
+            "protocol": "",
+            "url": "/app/transmission-ee/",
+            "allUsers": false,
+            "gatewayPrefix": "/app/transmission-ee",
+            "gatewaySocket": "transmission-gateway.sock",
+            "control": {
+                "accessPerm": "readonly"
+            }
+        }
+    }
+}

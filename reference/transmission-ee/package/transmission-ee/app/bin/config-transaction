@@ -1,0 +1,16 @@
+#!/bin/bash
+
+set -euo pipefail
+
+umask 077
+
+# Use host system tools and host runtime libraries.
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+unset LD_LIBRARY_PATH LD_PRELOAD
+
+APP="${TRIM_APPDEST:?}"
+VAR="${TRIM_PKGVAR:?}"
+
+# The parent config_callback holds lifecycle.lock.
+
+exec python3 "$APP/bin/config-transaction.py"

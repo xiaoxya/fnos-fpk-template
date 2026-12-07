@@ -1,0 +1,17 @@
+{
+    ".url": {
+        "__APPNAME__.Application": {
+            "title": "__TITLE__",
+            "icon": "images/icon_{0}.png",
+            "type": "url",
+            "protocol": "",
+            "gatewayPrefix": "__GATEWAY_PREFIX__",
+            "gatewaySocket": "__GATEWAY_SOCKET__",
+            "url": "__GATEWAY_PREFIX__/",
+            "allUsers": false,
+            "control": {
+                "accessPerm": "readonly"
+            }
+        }
+    }
+}

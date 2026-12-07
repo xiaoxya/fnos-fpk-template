@@ -1,0 +1,11 @@
+appname               = transmission-ee
+version = 4.1.4-9
+display_name          = Transmission EE
+desc                  = Transmission 4.1.4 官方下载核心，集成 TrguiNG v1.5.1-ee 中文增强版 Web 管理界面。
+platform              = x86
+source                = thirdparty
+maintainer            = Miaoist
+distributor           = Miaoist
+desktop_uidir         = ui
+desktop_applaunchname = transmission-ee.Application
+os_min_version = 1.1.3100

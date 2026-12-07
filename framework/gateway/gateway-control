@@ -1,0 +1,409 @@
+#!/bin/bash
+
+# BEGIN SYSTEM CURL ISOLATION
+# System curl must use the host operating system libraries.
+# Transmission retains its own bundled runtime libraries.
+curl() {
+    env -u LD_LIBRARY_PATH -u LD_PRELOAD /usr/bin/curl "$@"
+}
+# END SYSTEM CURL ISOLATION
+
+set -u
+umask 077
+
+APP="${TRIM_APPDEST:?}"
+VAR="${TRIM_PKGVAR:?}"
+
+# BEGIN UNIFIED SERVICE LOCK
+#
+# Public mutations acquire the shared lifecycle lock.
+# Internal mutations must validate the inherited FD.
+# Read-only status remains lock independent.
+
+case "${1:-}" in
+    start|stop|restart)
+
+        if [[ -v FNOS_MUTATION_LOCK_FD ]]; then
+
+            /usr/bin/python3 -I \
+                "$APP/bin/service-control-entry.py" \
+                validate "gateway-control" "$1" || exit 1
+
+        else
+
+            exec /usr/bin/python3 -I \
+                "$APP/bin/service-control-entry.py" \
+                acquire "gateway-control" "$1"
+
+        fi
+
+        ;;
+esac
+
+# END UNIFIED SERVICE LOCK
+
+BIN="$APP/bin/fnos-fpk-gateway"
+SOCKET="$APP/transmission-gateway.sock"
+PREFIX="/app/transmission-ee"
+
+PIDFILE="$VAR/gateway.pid"
+LOG="$VAR/gateway.log"
+STARTUP_LOG="$VAR/gateway-startup.log"
+CONTROL_LOG="$VAR/gateway-control.log"
+DIAGNOSTIC="$APP/bin/gateway-diagnostic.py"
+
+CONFIG_READER="$APP/bin/gateway-config.py"
+
+mkdir -p "$VAR" || exit 1
+
+message() {
+    printf '[%s] %s\n' \
+        "$(date '+%F %T')" "$*"
+}
+
+error() {
+    message "[ERROR] $*" >&2
+
+    python3 "$DIAGNOSTIC" append "$CONTROL_LOG"         "$(message "[ERROR] $*")" || true
+}
+
+read_pid() {
+
+    local pid
+
+    [ -r "$PIDFILE" ] || return 1
+
+    read -r pid < "$PIDFILE" || return 1
+
+    [[ "$pid" =~ ^[1-9][0-9]*$ ]] || return 1
+
+    printf '%s\n' "$pid"
+}
+
+process_running() {
+
+    local pid
+    local actual
+    local expected
+
+    pid="$(read_pid)" || return 1
+
+    kill -0 "$pid" 2>/dev/null || return 1
+
+    actual="$(readlink -f "/proc/$pid/exe" 2>/dev/null)" ||
+        return 1
+
+    expected="$(readlink -f "$BIN" 2>/dev/null)" ||
+        return 1
+
+    [ "$actual" = "$expected" ]
+}
+
+socket_healthy() {
+
+    [ -S "$SOCKET" ] || return 1
+
+    curl --unix-socket "$SOCKET" \
+        --max-time 3 \
+        -fsS \
+        "http://localhost$PREFIX/health" \
+        >/dev/null 2>&1
+}
+
+gateway_running() {
+
+    process_running && socket_healthy
+}
+
+remove_stale_socket() {
+
+    local listeners
+    local resolved
+
+    if [ ! -e "$SOCKET" ] && [ ! -L "$SOCKET" ]; then
+        return 0
+    fi
+
+    if [ -L "$SOCKET" ] || [ ! -S "$SOCKET" ]; then
+
+        error "Unexpected file at gateway socket path"
+        return 1
+
+    fi
+
+    resolved="$(readlink -f "$SOCKET")" || return 1
+
+    listeners="$(ss -H -xl)" || return 1
+
+    if grep -Fq -- "$resolved" <<< "$listeners" ||
+       grep -Fq -- "$SOCKET" <<< "$listeners"; then
+
+        error "Gateway socket still has an active listener"
+        return 1
+
+    fi
+
+    rm -f -- "$SOCKET"
+}
+
+stop_gateway() {
+
+    local pid
+
+    if process_running; then
+
+        pid="$(read_pid)" || return 1
+
+        kill -TERM "$pid" 2>/dev/null || return 1
+
+        for ((i=0; i<50; i++)); do
+
+            if ! process_running; then
+                break
+            fi
+
+            sleep 0.2
+
+        done
+
+        if process_running; then
+
+            error "Gateway graceful shutdown timed out"
+            return 1
+
+        fi
+
+    fi
+
+    remove_stale_socket || return 1
+
+    rm -f -- "$PIDFILE"
+
+    message "[OK] Gateway stopped"
+
+    return 0
+}
+
+start_gateway() {
+
+    local result
+    local origin
+    local port
+    local pid
+    local group
+    local -a fields auth_args gateway_args debug_args
+
+    result="$(python3 "$CONFIG_READER")" || {
+
+        error "Gateway configuration validation failed"
+        return 1
+
+    }
+
+    mapfile -t fields <<< "$result"
+
+    if [ "${#fields[@]}" -ne 5 ]; then
+        error "Unexpected gateway configuration"
+        return 1
+    fi
+
+    case "${fields[0]:-}" in
+        enabled|setup)
+            ;;
+        *)
+            error "Unexpected gateway mode"
+            return 1
+            ;;
+    esac
+
+    if gateway_running; then
+
+        message "[OK] Gateway already running"
+        return 0
+
+    fi
+
+    if process_running; then
+
+        error "Gateway process exists but health check failed"
+        return 1
+
+    fi
+
+    if [ "$(id -u)" -eq 0 ]; then
+
+        error "Refusing to run gateway as root"
+        return 1
+
+    fi
+
+    [ -x "$BIN" ] || {
+
+        error "Gateway binary missing"
+        return 1
+
+    }
+
+    origin="${fields[1]}"
+    port="${fields[2]}"
+
+    auth_args=()
+    debug_args=()
+    gateway_args=()
+
+    if [ "${fields[3]}" = "true" ]; then
+        auth_args+=(--allow-http)
+    fi
+
+    if [ "${fields[4]}" = "true" ]; then
+        debug_args+=(--debug)
+    fi
+
+    if [ "${fields[0]}" = "setup" ]; then
+
+        gateway_args=(
+            --mode test
+            --auth none
+            --setup-page
+        )
+
+    else
+
+        gateway_args=(
+            --mode proxy
+            --adapter transmission
+            --auth basic-session
+            --public-origin "$origin"
+            --upstream "http://127.0.0.1:$port"
+            --entry "/transmission/web/"
+        )
+
+    fi
+
+    remove_stale_socket || return 1
+
+    [ -r "$DIAGNOSTIC" ] || {
+        error "Gateway diagnostic writer missing"
+        return 1
+    }
+
+    python3 "$DIAGNOSTIC" append "$CONTROL_LOG" \
+        "$(message "Starting Gateway")" || true
+
+    if [[ ! -v FNOS_MUTATION_LOCK_FD ]]; then
+        error "Missing lifecycle lock"
+        return 1
+    fi
+
+    if [[ -e "$PIDFILE" || -L "$PIDFILE" ]]; then
+
+        error "Gateway PID record requires safe cleanup"
+        return 1
+
+    fi
+
+    pid="$(/usr/bin/python3 -I \
+        "$APP/bin/service-pipeline.py" gateway -- \
+        "${gateway_args[@]}" \
+        "${auth_args[@]}" \
+        "${debug_args[@]}" \
+        --socket "$SOCKET" \
+        --prefix "$PREFIX" \
+        --title "Transmission EE" \
+        --log-file "$LOG" \
+        --log-max-mib 5 \
+        --log-backups 3)" || {
+
+        error "Controlled Gateway launch failed"
+        return 1
+
+    }
+
+    [[ "$pid" =~ ^[1-9][0-9]*$ ]] || return 1
+
+    [ "$(read_pid)" = "$pid" ] || return 1
+
+
+    for ((i=0; i<40; i++)); do
+
+        if gateway_running; then
+
+            group="$(stat -c '%G' "$APP")" || {
+
+                stop_gateway
+                return 1
+
+            }
+
+            if ! chgrp "$group" "$SOCKET" ||
+               ! chmod 660 "$SOCKET"; then
+
+                stop_gateway
+
+                error "Unable to configure socket permissions"
+                return 1
+
+            fi
+
+            message "[OK] Gateway started: PID=$pid"
+
+            return 0
+
+        fi
+
+        if ! kill -0 "$pid" 2>/dev/null; then
+            break
+        fi
+
+        sleep 0.25
+
+    done
+
+    stop_gateway || return 1
+
+    error "Gateway startup failed"
+
+    echo "===== Gateway Startup Diagnostics =====" >&2
+    tail -n 20 "$STARTUP_LOG" >&2 || true
+
+    echo "===== Gateway Runtime Log =====" >&2
+    tail -n 20 "$LOG" >&2 || true
+
+    return 1
+}
+
+case "${1:-status}" in
+
+    start)
+        start_gateway
+        ;;
+
+    stop)
+        stop_gateway
+        ;;
+
+    restart)
+        stop_gateway && start_gateway
+        ;;
+
+    status)
+
+        if gateway_running; then
+
+            message "[OK] Gateway running"
+            exit 0
+
+        fi
+
+        message "[WARN] Gateway not running"
+        exit 3
+        ;;
+
+    *)
+
+        echo "Usage: $0 {start|stop|restart|status}" >&2
+
+        exit 2
+        ;;
+
+esac

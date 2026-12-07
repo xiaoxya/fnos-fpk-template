@@ -1,0 +1,382 @@
+#!/bin/bash -p
+set -Eeuo pipefail
+umask 077
+
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+
+unset LD_LIBRARY_PATH LD_PRELOAD LD_AUDIT
+unset BASH_ENV ENV PYTHONPATH PYTHONHOME
+
+APP="${TRIM_APPDEST:?Missing TRIM_APPDEST}"
+VAR="${TRIM_PKGVAR:?Missing TRIM_PKGVAR}"
+
+report_error() {
+    local message="$1"
+
+    printf '[FAIL] %s\n' "$message" >&2
+
+    if [[ -n "${TRIM_TEMP_LOGFILE:-}" ]]; then
+        printf '%s\n' "$message" \
+            > "$TRIM_TEMP_LOGFILE" || true
+    fi
+}
+
+trap 'rc=$?; report_error "Upgrade preparation failed at line $LINENO (exit $rc)"; exit "$rc"' ERR
+
+fail() {
+    report_error "$1"
+    exit 1
+}
+
+# The platform may still expose the installed OLD runtime
+# when executing the incoming package's upgrade_init.
+
+[[ -d "$APP/bin" ]] || fail "Application runtime missing"
+[[ -d "$VAR" ]] || fail "Application data directory missing"
+
+APP="$(realpath -e "$APP")"
+VAR="$(realpath -e "$VAR")"
+
+export TRIM_APPDEST="$APP"
+export TRIM_PKGVAR="$VAR"
+
+COORDINATOR="$APP/bin/lifecycle-control.py"
+CONTROL="$APP/bin/service-control"
+
+# Native RC7.1 path.
+# Never fall back if an existing coordinator fails.
+
+if [[ -e "$COORDINATOR" || -L "$COORDINATOR" ]]; then
+
+    [[ -f "$COORDINATOR" && ! -L "$COORDINATOR" ]] ||
+        fail "Invalid lifecycle coordinator"
+
+    exec /usr/bin/python3 -I \
+        "$COORDINATOR" upgrade-prepare
+
+fi
+
+# A partially installed new runtime must not be treated
+# as a compatible legacy installation.
+
+for MODULE in \
+    service-control-entry.py \
+    mutation-process.py \
+    transaction-journal.py \
+    config-writer-lock.py
+do
+    if [[ -e "$APP/bin/$MODULE" || -L "$APP/bin/$MODULE" ]]; then
+        fail "Incomplete lifecycle runtime: $MODULE"
+    fi
+done
+
+# Legacy runtime compatibility.
+# Keep the original lifecycle.lock convention.
+# Do not call cmd/main while holding this lock because
+# legacy cmd/main would attempt to acquire the same lock.
+
+[[ -f "$CONTROL" && -x "$CONTROL" && ! -L "$CONTROL" ]] ||
+    fail "Legacy service controller missing"
+
+[[ ! -v FNOS_MUTATION_LOCK_FD ]] ||
+    fail "Unexpected inherited lifecycle descriptor"
+
+exec /usr/bin/python3 -I - "$APP" "$VAR" <<'LEGACY_PYTHON'
+import fcntl
+import grp
+import os
+import pwd
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+
+from pathlib import Path
+
+
+app = Path(sys.argv[1])
+root = Path(sys.argv[2])
+uid = os.geteuid()
+
+os.umask(0o077)
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def validate_root():
+    info = root.lstat()
+
+    require(
+        stat.S_ISDIR(info.st_mode)
+        and info.st_uid == uid,
+        "Invalid application data directory",
+    )
+
+    mode = stat.S_IMODE(info.st_mode)
+
+    if not mode & 0o022:
+        return
+
+    require(
+        uid != 0
+        and mode == 0o770
+        and root.name == "transmission-ee"
+        and root.parent.name == "@appdata"
+        and root.parent.parent.name.startswith("vol")
+        and root.parent.parent.name[3:].isdigit()
+        and root.parent.parent.parent == Path("/"),
+        "Unsafe native data directory",
+    )
+
+    account = pwd.getpwuid(uid)
+    group = grp.getgrgid(info.st_gid)
+
+    require(
+        account.pw_name == "transmission-ee"
+        and group.gr_name == "transmission-ee"
+        and info.st_gid in {
+            os.getegid(),
+            *os.getgroups(),
+        }
+        and not (
+            set(group.gr_mem) - {account.pw_name}
+        )
+        and not any(
+            user.pw_gid == info.st_gid
+            and user.pw_uid != uid
+            for user in pwd.getpwall()
+        ),
+        "Unsafe native package group",
+    )
+
+
+def validate_private_directory(path):
+    info = path.lstat()
+
+    require(
+        stat.S_ISDIR(info.st_mode)
+        and info.st_uid == uid
+        and not info.st_mode & 0o022,
+        "Unsafe private directory",
+    )
+
+
+def check_pending():
+    for pattern in (
+        ".config-transaction-*",
+        ".config-cleanup-*",
+    ):
+        require(
+            not any(root.glob(pattern)),
+            "Unresolved configuration transaction",
+        )
+
+
+def check_lock(fd):
+    actual = os.fstat(fd)
+    expected = (root / "lifecycle.lock").lstat()
+
+    require(
+        stat.S_ISREG(actual.st_mode)
+        and stat.S_ISREG(expected.st_mode)
+        and actual.st_uid == uid
+        and actual.st_nlink == 1
+        and stat.S_IMODE(actual.st_mode) == 0o600
+        and (actual.st_dev, actual.st_ino)
+        == (expected.st_dev, expected.st_ino),
+        "Unsafe lifecycle lock",
+    )
+
+
+def prepare_upgrade():
+    validate_root()
+
+    fd = os.open(
+        root / "lifecycle.lock",
+        os.O_RDWR
+        | os.O_CREAT
+        | os.O_NOFOLLOW
+        | os.O_NONBLOCK
+        | os.O_CLOEXEC,
+        0o600,
+    )
+
+    try:
+        check_lock(fd)
+
+        deadline = time.monotonic() + 120
+
+        while True:
+            try:
+                fcntl.flock(
+                    fd,
+                    fcntl.LOCK_EX | fcntl.LOCK_NB,
+                )
+                break
+
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    raise RuntimeError(
+                        "Lifecycle lock busy"
+                    )
+
+                time.sleep(0.1)
+
+        check_lock(fd)
+        check_pending()
+
+        config = root / "config"
+
+        if config.exists() or config.is_symlink():
+            validate_private_directory(config)
+
+        backups = root / "backups"
+        backups.mkdir(mode=0o700, exist_ok=True)
+        validate_private_directory(backups)
+
+        # Keep the lock continuously held while stopping
+        # the legacy daemon and backing up its settings.
+
+        subprocess.run(
+            [str(app / "bin/service-control"), "stop"],
+            check=True,
+            timeout=180,
+            close_fds=True,
+        )
+
+        result = subprocess.run(
+            [str(app / "bin/service-control"), "status"],
+            check=False,
+            timeout=30,
+            close_fds=True,
+        )
+
+        require(
+            result.returncode == 3,
+            "Unable to confirm stopped Core",
+        )
+
+        gateway = app / "bin/gateway-control"
+
+        if gateway.is_file():
+            result = subprocess.run(
+                [str(gateway), "status"],
+                check=False,
+                timeout=30,
+                close_fds=True,
+            )
+
+            require(
+                result.returncode == 3,
+                "Unable to confirm stopped Gateway",
+            )
+
+        # Do not proceed with ambiguous service records.
+
+        for name in ("app.pid", "gateway.pid"):
+            path = root / name
+
+            require(
+                not path.exists() and not path.is_symlink(),
+                "Unresolved service PID record: " + name,
+            )
+
+        check_lock(fd)
+        check_pending()
+
+        if not config.exists():
+            return
+
+        validate_private_directory(config)
+        validate_private_directory(backups)
+
+        descriptor, name = tempfile.mkstemp(
+            prefix=".pre-upgrade-",
+            suffix=".tmp",
+            dir=backups,
+        )
+
+        os.close(descriptor)
+        temporary = Path(name)
+
+        destination = backups / (
+            time.strftime("pre-upgrade-%Y%m%d-%H%M%S-")
+            + temporary.name.split("-")[-1].removesuffix(".tmp")
+            + ".tar.gz"
+        )
+
+        try:
+            subprocess.run(
+                [
+                    "/usr/bin/tar",
+                    "-czf",
+                    str(temporary),
+                    "-C",
+                    str(root),
+                    "config",
+                ],
+                check=True,
+                timeout=180,
+                close_fds=True,
+            )
+
+            temporary.chmod(0o600)
+
+            with temporary.open("rb") as stream:
+                os.fsync(stream.fileno())
+
+            os.link(temporary, destination)
+            temporary.unlink()
+
+            directory = os.open(
+                backups,
+                os.O_RDONLY
+                | os.O_DIRECTORY
+                | os.O_CLOEXEC
+                | os.O_NOFOLLOW,
+            )
+
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
+
+            print(
+                "[OK] Legacy upgrade backup:",
+                destination.name,
+            )
+
+        finally:
+            temporary.unlink(missing_ok=True)
+
+    finally:
+        os.close(fd)
+
+
+try:
+    prepare_upgrade()
+
+except Exception as exc:
+    message = (
+        "Legacy upgrade preparation failed: "
+        + str(exc)
+    )
+
+    print("[FAIL]", message, file=sys.stderr)
+
+    logfile = os.environ.get("TRIM_TEMP_LOGFILE")
+
+    if logfile:
+        try:
+            Path(logfile).write_text(message + "\n")
+        except OSError:
+            pass
+
+    sys.exit(1)
+
+print("[OK] Legacy upgrade preparation completed")
+LEGACY_PYTHON

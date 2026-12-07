@@ -1,0 +1,354 @@
+[
+    {
+        "stepTitle": "网络配置",
+        "items": [
+            {
+                "type": "select",
+                "field": "wizard_v2_network_action",
+                "label": "网络配置操作",
+                "initValue": "keep",
+                "options": [
+                    {
+                        "label": "保持现有配置（默认）",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "修改此模块配置",
+                        "value": "modify"
+                    }
+                ],
+                "helpText": "保持模式下忽略本模块所有输入。仅在确实需要修改时选择修改模式。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_rpc_port",
+                "label": "Web管理端口",
+                "initValue": "",
+                "helpText": "留空保持原有RPC端口；仅修改Gateway时无需填写 仅在本模块选择修改时生效。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_peer_port",
+                "label": "BT监听端口",
+                "initValue": "",
+                "helpText": "仅在本模块选择修改时生效。"
+            }
+        ]
+    },
+    {
+        "stepTitle": "存储配置",
+        "items": [
+            {
+                "type": "select",
+                "field": "wizard_v2_storage_action",
+                "label": "存储配置操作",
+                "initValue": "keep",
+                "options": [
+                    {
+                        "label": "保持现有配置（默认）",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "修改此模块配置",
+                        "value": "modify"
+                    }
+                ],
+                "helpText": "保持模式下忽略本模块所有输入。仅在确实需要修改时选择修改模式。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_download_dir",
+                "label": "新下载目录（不迁移旧文件）",
+                "initValue": "",
+                "helpText": "仅在本模块选择修改时生效。"
+            },
+            {
+                "type": "select",
+                "field": "wizard_v2_incomplete_mode",
+                "label": "临时下载目录模式",
+                "initValue": "keep",
+                "options": [
+                    {
+                        "label": "保持当前设置",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "自动跟随下载目录",
+                        "value": "auto"
+                    },
+                    {
+                        "label": "自定义临时目录",
+                        "value": "custom"
+                    },
+                    {
+                        "label": "禁用临时目录",
+                        "value": "disabled"
+                    }
+                ],
+                "helpText": "仅在本模块选择修改时生效。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_incomplete_dir",
+                "label": "自定义临时下载目录",
+                "initValue": "",
+                "helpText": "仅在自定义模式下生效，请填写绝对路径 仅在本模块选择修改时生效。"
+            }
+        ]
+    },
+    {
+        "stepTitle": "性能配置",
+        "items": [
+            {
+                "type": "select",
+                "field": "wizard_v2_performance_action",
+                "label": "性能配置操作",
+                "initValue": "keep",
+                "options": [
+                    {
+                        "label": "保持现有配置（默认）",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "修改此模块配置",
+                        "value": "modify"
+                    }
+                ],
+                "helpText": "保持模式下忽略本模块所有输入。仅在确实需要修改时选择修改模式。"
+            },
+            {
+                "type": "select",
+                "field": "wizard_v2_profile",
+                "label": "性能预设",
+                "initValue": "keep",
+                "options": [
+                    {
+                        "label": "保持当前配置",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "低功耗模式",
+                        "value": "low"
+                    },
+                    {
+                        "label": "均衡模式",
+                        "value": "balanced"
+                    },
+                    {
+                        "label": "高性能模式",
+                        "value": "high"
+                    },
+                    {
+                        "label": "自定义参数",
+                        "value": "custom"
+                    }
+                ],
+                "helpText": "仅在本模块选择修改时生效。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_cache",
+                "label": "磁盘缓存 MiB（自定义）",
+                "initValue": "",
+                "helpText": "仅在本模块选择修改时生效。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_global_peers",
+                "label": "全局连接数（自定义）",
+                "initValue": "",
+                "helpText": "仅在本模块选择修改时生效。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_torrent_peers",
+                "label": "单种连接数（自定义）",
+                "initValue": "",
+                "helpText": "仅在本模块选择修改时生效。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_queue",
+                "label": "同时下载数量（自定义）",
+                "initValue": "",
+                "helpText": "仅在本模块选择修改时生效。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_slots",
+                "label": "单种上传槽位（自定义）",
+                "initValue": "",
+                "helpText": "仅在本模块选择修改时生效。"
+            }
+        ]
+    },
+    {
+        "stepTitle": "RPC安全配置",
+        "items": [
+            {
+                "type": "select",
+                "field": "wizard_v2_security_action",
+                "label": "安全配置操作",
+                "initValue": "keep",
+                "options": [
+                    {
+                        "label": "保持现有配置（默认）",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "修改此模块配置",
+                        "value": "modify"
+                    }
+                ],
+                "helpText": "保持模式下忽略本模块所有输入。仅在确实需要修改时选择修改模式。"
+            },
+            {
+                "type": "select",
+                "field": "wizard_v2_security",
+                "label": "RPC 防暴力破解",
+                "initValue": "keep",
+                "options": [
+                    {
+                        "label": "保持当前设置",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "开启",
+                        "value": "enabled"
+                    },
+                    {
+                        "label": "关闭",
+                        "value": "disabled"
+                    }
+                ],
+                "helpText": "仅在本模块选择修改时生效。"
+            }
+        ]
+    },
+    {
+        "stepTitle": "移动端网关设置",
+        "items": [
+            {
+                "type": "select",
+                "field": "wizard_v2_gateway_mode",
+                "label": "网关配置方式",
+                "initValue": "keep",
+                "options": [
+                    {
+                        "label": "保持现有配置（默认）",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "重新自动检测NAS地址",
+                        "value": "auto"
+                    },
+                    {
+                        "label": "手动重新配置",
+                        "value": "manual"
+                    },
+                    {
+                        "label": "暂停网关代理",
+                        "value": "disable"
+                    },
+                    {
+                        "label": "恢复已保存的网关配置",
+                        "value": "enable"
+                    }
+                ],
+                "helpText": "仅修改诊断日志时可保持现有配置。调整地址或HTTP兼容模式时，请使用自动检测或手动重新配置。通过飞牛应用中心保存配置后，平台可能自动重启整个应用。"
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_gateway_ip",
+                "label": "NAS IP地址",
+                "initValue": "",
+                "helpText": "自动检测模式留空；手动模式必须填写"
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_gateway_https_port",
+                "label": "HTTPS管理端口",
+                "initValue": "",
+                "helpText": "留空沿用原端口；没有原配置时使用默认建议端口"
+            },
+            {
+                "type": "select",
+                "field": "wizard_v2_gateway_http",
+                "label": "HTTP局域网兼容模式",
+                "initValue": "keep",
+                "options": [
+                    {
+                        "label": "保持现有配置",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "关闭（推荐）",
+                        "value": "disabled"
+                    },
+                    {
+                        "label": "开启",
+                        "value": "enabled"
+                    }
+                ]
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_gateway_http_port",
+                "label": "HTTP管理端口",
+                "initValue": "",
+                "helpText": "留空沿用原端口；没有原配置时使用默认建议端口"
+            },
+            {
+                "type": "select",
+                "field": "wizard_v2_gateway_domain_mode",
+                "label": "自定义HTTPS地址管理",
+                "initValue": "keep",
+                "options": [
+                    {
+                        "label": "保留原有地址",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "追加新地址",
+                        "value": "append"
+                    },
+                    {
+                        "label": "替换所有自定义地址",
+                        "value": "replace"
+                    },
+                    {
+                        "label": "清除自定义地址",
+                        "value": "clear"
+                    }
+                ]
+            },
+            {
+                "type": "text",
+                "field": "wizard_v2_gateway_origins",
+                "label": "自定义HTTPS访问地址",
+                "initValue": "",
+                "helpText": "仅追加或替换模式生效，多个地址使用英文逗号分隔"
+            },
+            {
+                "type": "select",
+                "field": "wizard_v2_gateway_debug",
+                "label": "Gateway诊断日志",
+                "initValue": "keep",
+                "options": [
+                    {
+                        "label": "保持现有配置",
+                        "value": "keep"
+                    },
+                    {
+                        "label": "关闭（推荐）",
+                        "value": "disabled"
+                    },
+                    {
+                        "label": "开启",
+                        "value": "enabled"
+                    }
+                ]
+            }
+        ]
+    }
+]

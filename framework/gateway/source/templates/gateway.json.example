@@ -1,0 +1,7 @@
+{
+    "enabled": true,
+    "allow_http": false,
+    "public_origins": [
+        "https://nas.example.com"
+    ]
+}

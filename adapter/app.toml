@@ -1,0 +1,42 @@
+[application]
+id = "example-app"
+name = "Example Application"
+description = "fnOS native application"
+maintainer = "Miaoist"
+distributor = "Miaoist"
+
+[version]
+core = "0.1.0"
+package_revision = 1
+framework = "0.1.0-dev"
+
+[platform]
+architectures = ["amd64", "arm64"]
+minimum_fnos_version = "1.1.3100"
+run_as = "package"
+
+[service]
+executable = "bin/example-app"
+arguments = []
+startup_timeout = 60
+shutdown_timeout = 60
+default_port = 8080
+
+[gateway]
+enabled = false
+adapter = ""
+entry = "/"
+
+[configuration]
+format = "json"
+files = []
+
+[safety]
+lifecycle_lock = true
+automatic_recovery = false
+automatic_cleanup = false
+native_acl_verified = false
+
+[build]
+source_url = ""
+source_sha256 = ""

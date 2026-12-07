@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+
+MAIN="$(dirname "$(readlink -f "$0")")/main"
+
+# Stop both the daemon and gateway, including degraded states.
+"$MAIN" stop
+
+exit 0

@@ -1,0 +1,9 @@
+#!/bin/bash
+
+set -euo pipefail
+
+unset LD_LIBRARY_PATH LD_PRELOAD
+
+exec python3 \
+    "${TRIM_APPDEST:?}/bin/demo-config.py" \
+    validate

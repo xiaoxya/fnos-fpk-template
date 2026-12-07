@@ -1,0 +1,23 @@
+[
+    {
+        "stepTitle": "Gateway 运行设置",
+        "items": [
+            {
+                "type": "select",
+                "field": "wizard_gateway_debug",
+                "label": "Gateway诊断日志",
+                "initValue": "disabled",
+                "options": [
+                    {
+                        "label": "关闭诊断日志（推荐）",
+                        "value": "disabled"
+                    },
+                    {
+                        "label": "开启诊断日志",
+                        "value": "enabled"
+                    }
+                ]
+            }
+        ]
+    }
+]

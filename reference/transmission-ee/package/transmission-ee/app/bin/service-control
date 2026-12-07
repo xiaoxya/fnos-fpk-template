@@ -1,0 +1,292 @@
+#!/bin/bash
+
+# BEGIN SYSTEM CURL ISOLATION
+# System curl must use the host operating system libraries.
+# Transmission retains its own bundled runtime libraries.
+curl() {
+    env -u LD_LIBRARY_PATH -u LD_PRELOAD /usr/bin/curl "$@"
+}
+# END SYSTEM CURL ISOLATION
+
+set -u
+umask 077
+
+APP="${TRIM_APPDEST:?}"
+VAR="${TRIM_PKGVAR:?}"
+
+# BEGIN UNIFIED SERVICE LOCK
+#
+# Public mutations acquire the shared lifecycle lock.
+# Internal mutations must validate the inherited FD.
+# Read-only status remains lock independent.
+
+case "${1:-}" in
+    start|stop|restart|core-start|core-stop)
+
+        if [[ -v FNOS_MUTATION_LOCK_FD ]]; then
+
+            /usr/bin/python3 -I \
+                "$APP/bin/service-control-entry.py" \
+                validate "service-control" "$1" || exit 1
+
+        else
+
+            exec /usr/bin/python3 -I \
+                "$APP/bin/service-control-entry.py" \
+                acquire "service-control" "$1"
+
+        fi
+
+        ;;
+esac
+
+# END UNIFIED SERVICE LOCK
+
+CONF="$VAR/config"
+DAEMON="$APP/bin/transmission-daemon"
+PIDFILE="$VAR/app.pid"
+LOG="$VAR/transmission.log"
+FIFO="$VAR/daemon-log.fifo"
+
+GATEWAY="$APP/bin/gateway-control"
+
+export TRANSMISSION_WEB_HOME="$APP/web"
+# Bundled ELF binaries resolve their private libraries
+# through their embedded RPATH/RUNPATH.
+# Do not expose private libraries to host system tools.
+unset LD_LIBRARY_PATH LD_PRELOAD
+
+mkdir -p "$VAR"
+
+fail() {
+    echo "$1" >&2
+
+    if [ -n "${TRIM_TEMP_LOGFILE:-}" ]; then
+        printf '%s\n' "$1" > "$TRIM_TEMP_LOGFILE"
+    fi
+
+    return 1
+}
+
+read_pid() {
+    [ -r "$PIDFILE" ] || return 1
+
+    local pid
+    read -r pid < "$PIDFILE"
+
+    [[ "$pid" =~ ^[1-9][0-9]*$ ]] || return 1
+
+    printf '%s\n' "$pid"
+}
+
+check_process() {
+    local pid="${1:-}"
+
+    [[ "$pid" =~ ^[1-9][0-9]*$ ]] || return 1
+
+    kill -0 "$pid" 2>/dev/null || return 1
+
+    [ "$(readlink -f "/proc/$pid/exe" 2>/dev/null)" = \
+      "$(readlink -f "$DAEMON")" ]
+}
+
+status_app() {
+    local pid
+
+    pid="$(read_pid)" || return 1
+
+    check_process "$pid"
+}
+
+get_port() {
+    python3 - "$CONF/settings.json" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1]) as f:
+    print(json.load(f)["rpc-port"])
+PY
+}
+
+start_core() {
+    if status_app; then
+        return 0
+    fi
+
+    [ -x "$DAEMON" ] || {
+        fail "Transmission核心不存在"
+        return 1
+    }
+
+    [ -f "$CONF/settings.json" ] || {
+        fail "Transmission配置文件不存在"
+        return 1
+    }
+
+    [ -f "$TRANSMISSION_WEB_HOME/index.html" ] || {
+        fail "TrguiNG Web资源不存在"
+        return 1
+    }
+
+    local port
+
+    port="$(get_port)" || return 1
+
+    local pid
+
+    if [[ ! -v FNOS_MUTATION_LOCK_FD ]]; then
+        fail "Missing lifecycle lock"
+        return 1
+    fi
+
+    # An inherited mutation descriptor must never
+    # silently fall back to the legacy launch path.
+
+    if [[ -e "$PIDFILE" || -L "$PIDFILE" ]]; then
+
+        fail "Core PID记录需要安全清理"
+        return 1
+
+    fi
+
+    pid="$(/usr/bin/python3 -I \
+        "$APP/bin/service-pipeline.py" core)" || {
+
+        fail "Transmission受控启动失败"
+        return 1
+
+    }
+
+    [[ "$pid" =~ ^[1-9][0-9]*$ ]] || return 1
+
+    [ "$(read_pid)" = "$pid" ] || return 1
+
+
+    for ((i=0; i<20; i++)); do
+
+        if ! check_process "$pid"; then
+            # 给进程完成exec切换的时间
+            if (( i > 1 )); then
+                rm -f "$PIDFILE"
+                fail "Transmission启动失败，请检查日志"
+                return 1
+            fi
+        fi
+
+        code="$(curl -s \
+            --connect-timeout 1 \
+            --max-time 2 \
+            -o /dev/null \
+            -w '%{http_code}' \
+            "http://127.0.0.1:$port/transmission/web/" || true)"
+
+        if check_process "$pid" &&
+           [ "$code" = "401" ]; then
+            return 0
+        fi
+
+        sleep 1
+    done
+
+    stop_core
+
+    fail "Transmission HTTP服务启动超时"
+
+    return 1
+}
+
+stop_core() {
+    local pid
+
+    if ! status_app; then
+        rm -f "$PIDFILE"
+        return 0
+    fi
+
+    pid="$(read_pid)" || return 1
+
+    kill -TERM "$pid" 2>/dev/null || return 1
+
+    for ((i=0; i<60; i++)); do
+        if ! check_process "$pid"; then
+            rm -f "$PIDFILE" "$FIFO"
+            return 0
+        fi
+
+        sleep 1
+    done
+
+    fail "Transmission停止超时，未强制终止"
+
+    return 1
+}
+
+# RC7 Gateway lifecycle integration.
+#
+# The Transmission daemon remains the primary service.
+# Gateway failure must not interrupt existing downloads.
+
+start_app() {
+
+    start_core || return 1
+
+    if ! "$GATEWAY" start; then
+
+        echo "[WARN] Gateway启动失败，Transmission核心继续运行" >&2
+
+
+    fi
+
+    return 0
+}
+
+stop_app() {
+
+    local gateway_rc=0
+
+    "$GATEWAY" stop || gateway_rc=$?
+
+    stop_core || return 1
+
+    # Prevent upgrade/uninstall from silently proceeding
+    # if the gateway could not be stopped.
+    return "$gateway_rc"
+}
+
+case "${1:-}" in
+    start)
+        start_app
+        ;;
+    stop)
+        stop_app
+        ;;
+    restart)
+        stop_app && start_app
+        ;;
+    core-start)
+        start_core
+        ;;
+    core-stop)
+        stop_core
+        ;;
+    core-status)
+        if status_app; then
+            exit 0
+        else
+            exit 3
+        fi
+        ;;
+    gateway-status)
+        "$GATEWAY" status
+        ;;
+    status)
+        if status_app; then
+            exit 0
+        else
+            exit 3
+        fi
+        ;;
+    *)
+        exit 1
+        ;;
+esac

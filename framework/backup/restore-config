@@ -1,0 +1,28 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+
+APP="${TRIM_APPDEST:?}"
+VAR="${TRIM_PKGVAR:?}"
+
+BACKUPS="$VAR/backups"
+SETTINGS="$VAR/config/settings.json"
+CONTROL="$APP/bin/service-control"
+
+if [ "${1:-}" = "list" ]; then
+    find "$BACKUPS" \
+        -maxdepth 1 \
+        -type f \
+        -name 'settings-*.json' \
+        -printf '%f\n' | sort -r
+
+    exit 0
+fi
+
+
+# Restoration is serialized by the shared lifecycle lock.
+unset LD_LIBRARY_PATH LD_PRELOAD
+unset BASH_ENV ENV
+
+exec /usr/bin/python3 -I \
+    "$APP/bin/restore-config-entry.py" "$@"

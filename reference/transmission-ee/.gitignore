@@ -1,0 +1,82 @@
+# Build environments
+/chroot/
+/build/
+/sources/
+/runtime/
+/staging*/
+/output/
+/backup/
+/logs/
+/releases/
+/test-bookworm/
+/test/
+/.cache/
+
+# Generated application files
+/package/transmission-ee/app/bin/transmission-*
+/package/transmission-ee/app/lib/
+/package/transmission-ee/app/web/
+/package/transmission-ee/app/licenses/
+/package/cmd-template-backup/
+
+# Local tools
+/tools/fnpack
+/tools/*.tar.gz
+/tools/*.zip
+
+# Environment snapshots
+/locks/*.current
+
+# Build artifacts
+*.fpk
+*.fpk.sha256
+*.log
+*.part
+*.tmp
+*.pid
+*.fifo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# IDE
+.idea/
+.vscode/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Credentials and private configuration
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+settings.json
+config.url
+id_rsa
+id_ed25519
+
+# Local build tools
+/tools/
+
+# Local version history
+/versions/history.json
+
+/package-work/
+/staging/
+/locks/*/*.current
+/release/
+
+# RC7 generated gateway binary
+/package/transmission-ee/app/bin/fnos-fpk-gateway
+
+# Generated Gateway Schema runtime dependencies
+/package/transmission-ee/app/bin/config-schema.py
+/package/transmission-ee/app/bin/config-schema-v2.py
+/package/transmission-ee/app/bin/config-compat.py
+/package/transmission-ee/app/bin/gateway-settings-v2.py
